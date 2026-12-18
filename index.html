@@ -5714,13 +5714,16 @@ img.rv72-ph[hidden]{display:none!important}
   #igc .v78-pick{padding:0 8px;font-size:8.4px}
 }
 </style>
-<style id="v79-style">
-/* ================= v79 ================= */
-/* 로그인 / 회원가입 게이트 (흰색 · 각진 모서리) */
-.kr-gate{position:fixed;inset:0;z-index:125;background:#ffffff;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#101828}
+<style id="v80-style">
+/* ================= v80 ================= */
+/* 로그인 / 회원가입 게이트 (흰색 · 각진 모서리)
+   v80 — 상단 잘림 보정: 세로 flex-start + 스크롤 허용 + 충분한 위쪽 여백(+safe-area) */
+.kr-gate{position:fixed;inset:0;z-index:125;background:#ffffff;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#101828;
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+  padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
 .kr-gate[hidden]{display:none !important}
 body.kr-gate-open{overflow:hidden}
-.kr-gate-wrap{max-width:430px;margin:0 auto;padding:30px 18px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px}
+.kr-gate-wrap{width:100%;max-width:430px;margin:0 auto;padding:48px 18px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:9px;flex:0 0 auto;box-sizing:border-box}
 .kr-gate-head{text-align:center;padding:4px 0 2px}
 .kr-gate-mark{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border:2px solid #101828;background:#ffffff;font-size:13px;font-weight:900;letter-spacing:-.6px;color:#101828}
 .kr-gate-title{margin:12px 0 0;font-size:25px;line-height:1.2;font-weight:900;letter-spacing:-1.1px;color:#101828}
@@ -5758,7 +5761,7 @@ body.kr-gate-open{overflow:hidden}
 .kr-quick-lock[hidden]{display:none !important}
 .kr-gate-foot{margin:6px 0 0;font-size:11px;color:#98a2b3;text-align:center;line-height:1.7}
 @media (max-width:359px){
-  .kr-gate-wrap{padding:22px 14px calc(22px + env(safe-area-inset-bottom))}
+  .kr-gate-wrap{padding:38px 14px calc(22px + env(safe-area-inset-bottom,0px))}
   .kr-gate-title{font-size:22px}
   .kr-quick-row{grid-template-columns:1fr}
   .kr-quick{height:40px}
@@ -5808,33 +5811,26 @@ body.kr-gate-open{overflow:hidden}
 .kr-ad-body b{font-size:11.5px;font-weight:800;color:#101828;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kr-ad-body span{font-size:10px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
-/* 아이템상점 — 유료 잠금 · 운영자 전체 해금 · 1일 체험 */
-.shop-plan{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;border:1px solid #cfd6e0;background:#f8fafc;padding:9px 11px}
-.shop-plan.admin{border-color:#101828;background:#101828}
-.shop-plan b{display:block;font-size:12px;font-weight:900;color:#101828;letter-spacing:-.2px}
-.shop-plan span{display:block;font-size:11px;color:#667085;line-height:1.45;margin-top:1px;word-break:keep-all}
-.shop-plan.admin b{color:#ffffff}
-.shop-plan.admin span{color:#d5dce6}
-.shop-trial{flex:0 0 auto;height:32px;padding:0 10px;border:1px solid #101828;border-radius:0;background:#ffffff;color:#101828;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
-.shop-trial.on{background:#1a73e8;border-color:#1a73e8;color:#ffffff}
-.shop-item.locked .shop-thumb img{opacity:.42;filter:grayscale(.45)}
-.shop-free.paid{background:#b42318;color:#ffffff}
-.shop-item[data-dark="1"] .shop-free.paid{background:#b42318;color:#ffffff}
-.shop-free.unlock{background:#1a73e8;color:#ffffff}
-.shop-item[data-dark="1"] .shop-free.unlock{background:#1a73e8;color:#ffffff}
-.shop-lock{position:absolute;left:1px;top:1px;z-index:2;display:inline-block;padding:0 2px;background:rgba(16,24,40,.86);color:#ffffff;font-size:7.5px;font-weight:800;line-height:1.5;letter-spacing:-.2px}
-.shop-lock.unlock{background:#1a73e8}
-.shop-item[data-dark="1"] .shop-lock{background:#101828;color:#ffffff}
-@media (max-width:380px){
-  .shop-lock{font-size:6.4px;padding:0 1px}
+/* 아이템상점 — 내 러닝 포인트 배지 (1km = 1P) */
+.shop-points{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;border:1px solid #c7dbfb;background:#f4f8ff;padding:10px 12px}
+.shop-points-k{font-size:12.5px;font-weight:900;color:#101828;letter-spacing:-.2px}
+.shop-points-v{font-size:15px;font-weight:900;color:#1a73e8;font-variant-numeric:tabular-nums;margin-left:3px}
+.shop-points-sub{font-size:11px;font-weight:700;color:#667085;line-height:1.4;white-space:nowrap}
+@media (max-width:359px){
+  .shop-points{padding:9px 10px}
+  .shop-points-k{font-size:11.8px}
+  .shop-points-v{font-size:14px}
+  .shop-points-sub{font-size:10.3px}
 }
-.igc-ovcell.locked img{opacity:.4;filter:grayscale(.4)}
-.igc-ovlock{position:absolute;right:2px;top:2px;padding:0 3px;background:#b42318;color:#ffffff;font-size:8px;font-weight:800;line-height:1.4}
-/* ================= /v79 ================= */
+/* 프로필 — 내 러닝 포인트 배지 */
+.pfn-point-badge{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:8px;padding:7px 9px;border:1px solid #c7dbfb;background:#f4f8ff;font-size:11.5px;font-weight:800;color:#1d4f91;letter-spacing:-.2px}
+.pfn-point-badge b{font-weight:900;color:#1a73e8;font-variant-numeric:tabular-nums}
+.pfn-point-badge em{font-style:normal;margin-left:auto;font-size:10px;font-weight:800;color:#667085}
+/* ================= /v80 ================= */
 </style>
 <script id="kr-auth-core">
 /* ============================================================
-   v79 · KR_AUTH — 로그인·계정 인증 모듈 (출시용 로그인 게이트)
+   v80 · KR_AUTH — 로그인·계정 인증 모듈 (출시용 로그인 게이트)
    ------------------------------------------------------------
    ▸ 실제 서비스 연결 지점 (아래 KR_AUTH.config 값만 채우면 바로 동작)
        supabaseUrl / supabaseAnonKey : 이메일 로그인·회원가입·이메일 인증
@@ -5844,47 +5840,24 @@ body.kr-gate-open{overflow:hidden}
    ▸ 키가 비어 있는 지금은 '서버 미연결' 상태로 안내하고,
      화면 아래 [운영자 계정으로 입장] · [일반 회원으로 입장] 빠른 체험 입장으로
      앱 내부를 먼저 써 볼 수 있다.
+   ▸ v80 — 아이템 유료 잠금·가격표·1일 체험을 모두 없앴다. 아이템은 전부 무료이고,
+     러닝 포인트(1km = 1P)는 앱 본체의 getRunPoints() 가 러닝 기록에서 계산한다.
    ▸ 세션·설정은 이 기기의 localStorage 에만 저장된다.
        kangryeok_auth_session_v1   로그인 세션 {role, method, email, ...}
        kangryeok_auth_accounts_v1  로컬 가입 계정 목록(데모)
        kangryeok_private_mode_v1   비공개 운영 모드 (기본 ON)
-       kangryeok_paid_trial_v1     테스트용 1일 체험 만료 시각(ms)
    ============================================================ */
 (function () {
   'use strict';
   var SESSION_KEY = 'kangryeok_auth_session_v1';
   var ACCOUNTS_KEY = 'kangryeok_auth_accounts_v1';
   var PRIVATE_KEY = 'kangryeok_private_mode_v1';
-  var TRIAL_KEY = 'kangryeok_paid_trial_v1';
-  var TRIAL_MS = 24 * 60 * 60 * 1000;
 
   var MSG_PRIVATE = '현재 비공개 운영 중입니다. 운영자만 이용할 수 있어요.';
   var MSG_UNCONFIG = '아직 서버가 연결되지 않았어요. 실제 출시 후 Supabase·카카오 키를 연결하면 바로 동작하고, 지금은 아래 빠른 체험 입장으로 앱을 먼저 둘러볼 수 있어요.';
   var MSG_KAKAO_OFF = '카카오톡 로그인은 서버·카카오 앱 키를 연결하면 바로 열려요. 지금은 아래 빠른 체험 입장으로 먼저 체험해 보세요.';
   var MSG_APPLE_OFF = 'Apple로 로그인은 iOS App Store 출시·서버 연결 후 사용할 수 있어요. 지금은 아래 빠른 체험 입장으로 먼저 체험해 보세요.';
   var MSG_SIGNUP_OFF = '아직 서버가 연결되지 않아 가입을 마칠 수 없어요. 실제 출시 후에는 입력한 이메일로 인증 코드·링크가 발송되고, 인증을 마치면 가입이 완료돼요. 지금은 아래 빠른 체험 입장으로 앱을 먼저 둘러볼 수 있어요.';
-
-  /* 유료 아이템 가격표 — 여기에 없는 아이템은 무료(0P) */
-  var KR_PRICES = {
-    deco: {
-      terry07: 2200, terry08: 2200, terry09: 2200, terry10: 2200,
-      hand21_endure: 1100, hand22_noquit: 1100, hand23_notover: 1100, hand24_painmnt: 1100,
-      hand25_heart: 1100, hand26_unbroken: 1100, hand27_funrun: 1100,
-      deco28_sub3: 1100, deco29_single: 1100, deco30_pb: 1100, deco31_sb: 1100,
-      deco32_dnf: 1100, deco33_lsd: 1100, deco34_interval: 1100
-    },
-    banner: {
-      bn7: 1100, bn8: 1100, bn9: 1100, bn10: 1100,
-      bn_prem_gold: 2200, bn_prem_royal: 2200
-    },
-    post: {
-      ootd: 1100, vlog: 1100, goodvibes: 1100, owunwan: 1100, happyday: 1100,
-      weekend: 1100, memory: 1100, dawnrun: 1100, alwaysrun: 1100, cheer: 1100,
-      rainbow: 2200, sunset: 2200, cake: 2200, balloon: 2200,
-      pi_prem_crown: 1100, pi_prem_laurel: 2200
-    }
-  };
-  var KR_PREMIUM = ['bn_prem_gold', 'bn_prem_royal', 'pi_prem_crown', 'pi_prem_laurel'];
 
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
@@ -5941,35 +5914,6 @@ body.kr-gate-open{overflow:hidden}
     write(PRIVATE_KEY, on ? '1' : '0');
     return privateMode();
   }
-
-  /* ---------- 테스트용 1일 체험 (유료 아이템 해금) ---------- */
-  function trialUntil() { var n = Number(read(TRIAL_KEY)) || 0; return n > 0 ? n : 0; }
-  function trialRemainMs() { return Math.max(0, trialUntil() - Date.now()); }
-  function trialActive() { return trialRemainMs() > 0; }
-  function setTrial(on) {
-    if (on) write(TRIAL_KEY, String(Date.now() + TRIAL_MS));
-    else del(TRIAL_KEY);
-    return trialActive();
-  }
-
-  /* ---------- 유료 아이템 잠금 판정 ---------- */
-  function priceOf(cat, id) {
-    var t = KR_PRICES[cat];
-    var p = t ? Number(t[id]) : 0;
-    return (p > 0) ? p : 0;
-  }
-  function canUse(cat, id) {
-    if (!priceOf(cat, id)) return true;
-    if (isAdmin()) return true;
-    if (trialActive()) return true;
-    return false;
-  }
-  function unlockState() {
-    if (isAdmin()) return 'admin';
-    if (trialActive()) return 'trial';
-    return 'locked';
-  }
-  function isPremium(id) { return KR_PREMIUM.indexOf(id) >= 0; }
 
   /* ---------- 로컬 계정 보관(데모·가입 기록) ---------- */
   function readAccounts() {
@@ -6083,11 +6027,10 @@ body.kr-gate-open{overflow:hidden}
   }
 
   function signOut() { clearSession(); return true; }
-  /* 회원 탈퇴 — 로컬 세션·계정 정보·체험 상태를 모두 초기화한다 */
+  /* 회원 탈퇴 — 로컬 세션·계정 정보를 모두 초기화한다 */
   function withdraw() {
     clearSession();
     del(ACCOUNTS_KEY);
-    del(TRIAL_KEY);
     return true;
   }
 
@@ -6096,22 +6039,17 @@ body.kr-gate-open{overflow:hidden}
     return {
       loggedIn: !!s, role: s ? s.role : '', email: s ? s.email : '', method: s ? s.method : '',
       quick: !!(s && s.quick), admin: isAdmin(),
-      privateMode: privateMode(), trialActive: trialActive(), trialUntil: trialUntil(),
+      privateMode: privateMode(),
       configured: { supabase: sbReady(), kakao: kakaoReady(), apple: appleReady() }
     };
   }
 
   window.KR_AUTH = {
     config: config,
-    prices: KR_PRICES,
-    premium: KR_PREMIUM.slice(),
-    TRIAL_MS: TRIAL_MS,
     messages: { private: MSG_PRIVATE, unconfigured: MSG_UNCONFIG, signup: MSG_SIGNUP_OFF, kakao: MSG_KAKAO_OFF, apple: MSG_APPLE_OFF },
     getSession: getSession, setSession: setSession, clearSession: clearSession,
     currentUser: currentUser, isLoggedIn: isLoggedIn, isAdmin: isAdmin,
     privateMode: privateMode, setPrivateMode: setPrivateMode,
-    trialActive: trialActive, trialRemainMs: trialRemainMs, trialUntil: trialUntil, setTrial: setTrial,
-    priceOf: priceOf, canUse: canUse, unlockState: unlockState, isPremium: isPremium,
     quickEnter: quickEnter, signOut: signOut, withdraw: withdraw, deleteAccount: withdraw,
     signInWithKakao: signInWithKakao, signInWithApple: signInWithApple,
     signInEmail: signInEmail, signUpEmail: signUpEmail, verifyEmailCode: verifyEmailCode,
@@ -6123,7 +6061,7 @@ body.kr-gate-open{overflow:hidden}
 </head>
 <body>
 
-<!-- ===== v79 · 로그인 / 회원가입 게이트 (첫 화면) ===== -->
+<!-- ===== v80 · 로그인 / 회원가입 게이트 (첫 화면) ===== -->
 <div id="krGate" class="kr-gate" role="dialog" aria-modal="true" aria-label="강려크 다이어리 로그인">
   <div class="kr-gate-wrap">
     <div class="kr-gate-head">
@@ -6182,7 +6120,7 @@ body.kr-gate-open{overflow:hidden}
         <button type="button" class="kr-quick" id="krQuickUser">일반 회원으로 입장</button>
       </div>
       <p class="kr-quick-lock" id="krQuickLock" hidden>비공개 운영 중 · 운영자 계정만 입장할 수 있어요</p>
-      <p class="kr-quick-note">운영자 계정은 모든 유료 아이템이 해금되고 광고가 보이지 않아요.</p>
+      <p class="kr-quick-note">운영자 계정은 광고가 보이지 않아요. 아이템상점은 모든 아이템을 무료로 쓸 수 있어요.</p>
     </div>
 
     <p class="kr-gate-foot">계속 진행하면 <button type="button" class="kr-link" data-kr-legal="terms">이용약관</button>과 <button type="button" class="kr-link" data-kr-legal="privacy">개인정보처리방침</button>에 동의하는 것으로 봅니다.</p>
@@ -6414,7 +6352,7 @@ body.kr-gate-open{overflow:hidden}
     <div class="pfn-kpis" role="group" aria-label="러닝 요약">
       <div class="pfn-kpi run"><small>올해 누적 거리</small><strong><span id="pfYearKm">0.0</span><i>km</i></strong><em id="pfYearNote">2026년 기록</em></div>
       <div class="pfn-kpi"><small>총 러닝</small><strong><span id="pfRunCount">0</span><i>회</i></strong><em>전체 기록</em></div>
-      <div class="pfn-kpi plan"><small>내 멤버십 포인트</small><strong><span id="pfPoints">0</span><i>P</i></strong><em>10km당 1P</em></div>
+      <div class="pfn-kpi plan"><small>내 러닝 포인트</small><strong><span id="pfPoints">0.0</span><i>P</i></strong><em>1km = 1P</em></div>
     </div>
 
     <div class="pfn-tier">
@@ -6428,9 +6366,10 @@ body.kr-gate-open{overflow:hidden}
       </div>
       <div class="pfn-track" id="pfTierBar" role="progressbar" aria-label="러너 등급 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pfTierFill"></i></div>
       <div class="pfn-tier-meta">
-        <span>누적 <b id="pfTierKm">0.0</b>km · 포인트 <b id="pfTierPts">0</b>P</span>
+        <span>누적 <b id="pfTierKm">0.0</b>km · 포인트 <b id="pfTierPts">0.0</b>P</span>
         <button type="button" class="pfn-more" id="pfMembershipBtn">포인트 안내</button>
       </div>
+      <div class="pfn-point-badge" id="pfPointBadge">내 러닝 포인트: <b id="pfPointBadgeVal">0.0</b> P <em>1km = 1P</em></div>
       <div class="pfn-acts">
         <button type="button" class="pfn-act solid" id="pfEditBtn">프로필 편집</button>
         <button type="button" class="pfn-act" id="pfPhotologBtn">러닝포토로그 보기</button>
@@ -7743,7 +7682,7 @@ var TODAY=isoOf(today);
    - 버전 표기: <title>, 드로어 아래, 설정 아래, 앱 정보 첫 줄
    ============================================================ */
 var APP_NAME='강려크 다이어리';
-var APP_DEFAULT_VER=79;
+var APP_DEFAULT_VER=80;
 var APP_DATE='2026.12.18';
 function detectFileVersion(){
   var raw='';
@@ -9778,13 +9717,27 @@ function profileRunStats(){
   });
   return {yearKm:ykm,totalKm:tkm,count:cnt};
 }
+/* v80 · 러닝 포인트 — 저장된 러닝 기록의 총 거리(km) 기준 1km = 1P.
+   추후 특정 아이템에 포인트를 걸 때도 이 getRunPoints()·RUN_POINT_PER_KM 을 그대로 쓰면 된다. */
+var RUN_POINT_PER_KM=1;
+function getRunPoints(km){
+  var k=(km==null)?profileRunStats().totalKm:num(km);
+  if(!(k>0))return 0;
+  return Math.round(k*RUN_POINT_PER_KM*100)/100;
+}
+function pfPts1(v){
+  var x=Math.round(num(v)*10)/10;
+  try{return x.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});}catch(e){}
+  return x.toFixed(1);
+}
 function pointsInfo(){
   var km=profileRunStats().totalKm;
-  var pts=Math.floor(km/10);
+  var pts=getRunPoints(km);
   var lv=1;
   for(var i=0;i<LEVEL_TH.length;i++)if(km>=LEVEL_TH[i])lv=i+1;
   return {km:km,pts:pts,level:Math.min(lv,LEVEL_TH.length)};
 }
+try{window.getRunPoints=getRunPoints;window.RUN_POINT_PER_KM=RUN_POINT_PER_KM;}catch(e){}
 /* 값이 아주 길면(예: 1,000,000,000km) 3열 칸 안에 들어오게 숫자 크기를 줄인다 */
 function pfFitKpi(el){
   if(!el||!el.parentNode)return;
@@ -9814,7 +9767,7 @@ function renderProfile(){
   if($('pfYearKm'))$('pfYearKm').textContent=pfKm1(st.yearKm);
   if($('pfYearNote'))$('pfYearNote').textContent=today.getFullYear()+'년 기록';
   if($('pfRunCount'))$('pfRunCount').textContent=st.count.toLocaleString('ko-KR');
-  if($('pfPoints'))$('pfPoints').textContent=pi.pts.toLocaleString('ko-KR');
+  if($('pfPoints'))$('pfPoints').textContent=pfPts1(pi.pts);
   pfFitKpi($('pfYearKm'));pfFitKpi($('pfRunCount'));pfFitKpi($('pfPoints'));
 
   var lv=pi.level,base=LEVEL_TH[lv-1]||0,next=(lv<LEVEL_TH.length)?LEVEL_TH[lv]:null;
@@ -9826,7 +9779,8 @@ function renderProfile(){
   if($('pfTierGoal'))$('pfTierGoal').textContent=next?('기준 '+next.toLocaleString('ko-KR')+'km')
     :('기준 '+LEVEL_TH[LEVEL_TH.length-1].toLocaleString('ko-KR')+'km');
   if($('pfTierKm'))$('pfTierKm').textContent=pfKm1(pi.km);
-  if($('pfTierPts'))$('pfTierPts').textContent=pi.pts.toLocaleString('ko-KR');
+  if($('pfTierPts'))$('pfTierPts').textContent=pfPts1(pi.pts);
+  if($('pfPointBadgeVal'))$('pfPointBadgeVal').textContent=pfPts1(pi.pts);
   try{if(window.KR_UI&&KR_UI.renderAccount)KR_UI.renderAccount();}catch(e){}
 }
 function applyProfileChrome(){
@@ -9991,7 +9945,7 @@ var SETTINGS_INFO={
     '\n· 러닝포토로그·숏폼 — 사진과 영상을 꾸며 올리고 3열·1열로 모아 봐요. 사진 위 글자·게시물아이콘·얹은 사진은 숏폼 타임라인에서 나타나는 시간대를 맞출 수 있어요.'+
     '\n· 활동데이터 — 최근 6·12개월 러닝 거리와 평균 페이스를 그래프로 확인해요.'+
     '\n· 런플랜·일정 — 훈련 계획과 훈련·일반 일정을 관리해요.'+
-    '\n· 아이템상점 — 기본 무료 아이템과 유료 프리미엄 아이템이 있고, 운영자 계정은 모든 유료 아이템이 해금돼요.'+
+    '\n· 아이템상점 — 꾸밈아이콘·배너아이콘·게시물아이콘 모든 아이템(신규 4종 포함)을 무료로 쓸 수 있고, 러닝 기록 1km마다 1P씩 쌓이는 내 러닝 포인트를 확인해요.'+
     '\n\n로그인 계정·이용약관·개인정보처리방침·비공개 운영 모드·회원 탈퇴는 프로필 화면 맨 위 계정 카드에서, 단위·알림·백업·저장 공간은 설정(⚙)에서 확인할 수 있어요.'+
     '\n운동 기록·프로필·사진은 이 기기의 브라우저 저장 공간에 저장되며, [설정 → 전체 백업]으로 파일로 내려받을 수 있어요.'},
   help:{t:'도움말 · 문의',d:'메뉴(≡)에서 러닝기록장·헬스기록장을 열어 기록을 남기고, 달력 날짜를 누르면 그날 기록을 볼 수 있어요. 프로필은 프로필 화면 오른쪽 위 ⚙(설정) → 프로필 편집에서 바꿀 수 있어요.'}
@@ -10299,7 +10253,7 @@ $('pageView').addEventListener('click',function(e){
     showInfo('내 멤버십 · 러너 등급',
       '누적 러닝 '+pfKm1(pi.km)+'km · 지금 등급은 LV '+pi.level+' '+TIER_NAMES[pi.level-1]+'예요.\n'+
       (nx?('다음 등급(LV '+(pi.level+1)+' '+TIER_NAMES[pi.level]+')까지 '+pfKm1(nx-pi.km)+'km 남았어요.\n'):'최고 등급이에요.\n')+
-      '러닝 10km마다 포인트 1P가 쌓여요(지금 '+pi.pts.toLocaleString('ko-KR')+'P).\n포인트로 포토로그 꾸밈 아이템을 살 수 있어요.');
+      '러닝 1km마다 포인트 1P가 쌓여요(지금 '+pfPts1(pi.pts)+'P).\n아이템상점의 모든 아이템은 무료로 쓸 수 있어요.');
     return;
   }
   if(t.closest('#pfFollowersBtn')){
@@ -16032,7 +15986,6 @@ function stkFavHas(id){return stkFavList().indexOf(id)>=0;}
 function stkFavToggle(id){
   var s=STK_BY_ID[id];
   if(!s)return false;
-  if(window.KR_AUTH&&!KR_AUTH.canUse('deco',id)){if(window.KR_UI&&KR_UI.paidToast)KR_UI.paidToast('deco',id);return false;}
   var list=stkFavList(),on=list.indexOf(id)>=0;
   if(on)list=list.filter(function(x){return x!==id;});
   else list.push(id);
@@ -16150,29 +16103,29 @@ function shopPageHtml(){
   return '<section class="page" id="page-shop" hidden aria-label="아이템상점">'+
     '<div class="kicker">강려크 다이어리</div>'+
     '<h2>아이템상점</h2>'+
-    '<p class="lead">러닝 포토로그 사진 위에 얹는 꾸밈아이콘 37종, 화면 위쪽 배너를 바꾸는 배너아이콘 12종, 인스타 게시물을 꾸미는 게시물아이콘 52종을 모으는 곳이에요. 기본 아이템은 무료, 일부는 유료(₩1,100·₩2,200 · 결제 연동 후 이용 가능)이고 신규 프리미엄 4종이 추가됐어요. 운영자 계정은 모든 유료 아이템이 해금돼요.</p>'+
+    '<p class="lead">러닝 포토로그 사진 위에 얹는 꾸밈아이콘 37종, 화면 위쪽 배너를 바꾸는 배너아이콘 12종, 인스타 게시물을 꾸미는 게시물아이콘 52종을 모으는 곳이에요. 신규 프리미엄 4종을 포함해 모든 아이템을 무료로 바로 쓸 수 있어요.</p>'+
     '<div class="shop-tabs" role="tablist" aria-label="상점 카테고리">'+
       '<button type="button" class="shop-tab on" id="shopTabDeco" role="tab" aria-selected="true" aria-controls="shopDecoPanel">'+
-        '꾸밈아이콘<em>무료 19·유료 18</em></button>'+
+        '꾸밈아이콘<em>무료 37종</em></button>'+
       '<button type="button" class="shop-tab" id="shopTabBanner" role="tab" aria-selected="false" aria-controls="shopBannerPanel">'+
-        '배너아이콘<em>무료 6·유료 6</em></button>'+
+        '배너아이콘<em>무료 12종</em></button>'+
       '<button type="button" class="shop-tab" id="shopTabPost" role="tab" aria-selected="false" aria-controls="shopPostPanel">'+
-        '게시물아이콘<em>무료 36·유료 16</em></button>'+
+        '게시물아이콘<em>무료 52종</em></button>'+
     '</div>'+
-    '<div id="shopPlanBar" aria-live="polite"></div>'+
+    '<div id="shopPointsBar" class="shop-points" aria-live="polite"></div>'+
     '<div class="shop-panel" id="shopDecoPanel">'+
       '<div class="shop-fav">'+
         '<div class="shop-fav-head"><b>★ 자주쓰는 내 꾸밈아이콘</b><span id="shopFavCount">아직 없음</span></div>'+
         '<div class="shop-fav-row" id="shopFavRow"></div>'+
       '</div>'+
       '<p class="shop-hint"><b>길게 누르면</b> 자주쓰는 내 꾸밈아이콘에 담겨요. 담은 아이콘은 포토로그 게시물의 <b>스타일 바꾸기</b>에서 사진 위에 붙일 수 있어요.</p>'+
-      '<div class="shop-grid" id="shopGrid" aria-label="꾸밈아이콘 무료 19종 · 유료 18종"></div>'+
+      '<div class="shop-grid" id="shopGrid" aria-label="꾸밈아이콘 무료 37종"></div>'+
       '<p class="shop-foot">꾸밈아이콘은 투명 PNG예요(256×256 · 손글씨 1024px · 8.15·3.1 태극기 1024×512 · 12.23 생일런 1024×1024) · 배경이 비쳐 사진 위에 그대로 얹힙니다 · 흰색 손글씨 10종은 상점·트레이에서만 어두운 바탕으로 미리 보여요 · 이 기기에만 저장됩니다.</p>'+
     '</div>'+
     '<div class="shop-panel" id="shopBannerPanel" hidden>'+
       '<p class="shop-hint"><b>길게 누르면</b> 화면 위쪽 <b>≡</b> 옆 배너가 그 아이콘으로 바뀌어요. 지금 쓰는 배너에는 파란 테두리와 <b>적용중</b> 표시가 붙어요.</p>'+
-      '<div class="shop-grid" id="bannerGrid" aria-label="배너아이콘 무료 6종 · 유료 6종"></div>'+
-      '<p class="shop-foot">배너아이콘은 종이 배경을 지운 320×320 이미지예요 · 지금 배너와 같은 44px 높이로 표시되고 · 고른 배너는 이 기기에만 저장돼 새로고침해도 그대로 남아요. 신규 프리미엄 배너 2종(프리미엄 골드·프리미엄 로얄)은 유료예요.</p>'+
+      '<div class="shop-grid" id="bannerGrid" aria-label="배너아이콘 무료 12종"></div>'+
+      '<p class="shop-foot">배너아이콘은 종이 배경을 지운 320×320 이미지예요 · 지금 배너와 같은 44px 높이로 표시되고 · 고른 배너는 이 기기에만 저장돼 새로고침해도 그대로 남아요. 신규 프리미엄 배너 2종(프리미엄 골드·프리미엄 로얄)도 무료예요.</p>'+
     '</div>'+
     '<div class="shop-panel" id="shopPostPanel" hidden>'+
       '<div class="shop-fav">'+
@@ -16180,8 +16133,8 @@ function shopPageHtml(){
         '<div class="shop-fav-row" id="postIconFavRow"></div>'+
       '</div>'+
       '<p class="shop-hint"><b>길게 누르면</b> 자주쓰는 내 게시물아이콘에 담겨요. 담은 아이콘은 + 메뉴의 <b>숏폼·게시물</b> 작성 창 → <b>오버레이</b>에서 사진 위에 바로 얹을 수 있어요.</p>'+
-      '<div class="shop-grid" id="postIconGrid" aria-label="게시물아이콘 무료 36종 · 유료 16종"></div>'+
-      '<p class="shop-foot">게시물아이콘은 256×256 투명 PNG 52종이에요 · 인스타 게시물·스토리처럼 사진 위에 얹는 스티커·라벨이고 · 흰색 아이콘은 이 칸에서만 어두운 바탕으로 미리 보여요 · 신규 프리미엄 2종(로열 크라운·골드 월계관)은 유료예요 · 이 기기에만 저장됩니다.</p>'+
+      '<div class="shop-grid" id="postIconGrid" aria-label="게시물아이콘 무료 52종"></div>'+
+      '<p class="shop-foot">게시물아이콘은 256×256 투명 PNG 52종이에요 · 인스타 게시물·스토리처럼 사진 위에 얹는 스티커·라벨이고 · 흰색 아이콘은 이 칸에서만 어두운 바탕으로 미리 보여요 · 신규 프리미엄 2종(로열 크라운·골드 월계관)도 무료예요 · 이 기기에만 저장됩니다.</p>'+
     '</div>'+
     '</section>';
 }
@@ -16192,13 +16145,12 @@ function shopRender(){
   var blank=(5-(STICKERS.length%5))%5;
   grid.innerHTML=STICKERS.map(function(s){
     var on=favs.indexOf(s.id)>=0;
-    var L=KR_UI.itemInfo('deco',s.id);
-    return '<button type="button" class="shop-item'+(on?' fav':'')+(L.locked?' locked':'')+'" data-sticker="'+esc(s.id)+'"'+
+    return '<button type="button" class="shop-item'+(on?' fav':'')+'" data-sticker="'+esc(s.id)+'"'+
       (s.dark?' data-dark="1"':'')+' '+
-      'aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(s.name)+L.aria+'">'+
+      'aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(s.name)+' · 무료">'+
       '<span class="shop-thumb">'+
         '<img src="'+s.src+'" alt="" draggable="false" loading="lazy">'+
-        L.freeHtml+L.lockHtml+
+        '<b class="shop-free">무료</b>'+
         (on?'<b class="shop-favbadge">★ 자주씀</b>':'')+
       '</span>'+
       '<span class="shop-name">'+esc(s.name)+'</span>'+
@@ -16208,7 +16160,7 @@ function shopRender(){
   shopRenderFav();
   shopBindPress();
   stkSnapFavRings();
-  try{if(window.KR_UI&&KR_UI.shopBarSync)KR_UI.shopBarSync();}catch(e){}
+  try{if(window.KR_UI&&KR_UI.pointsSync)KR_UI.pointsSync();}catch(e){}
 }
 /* v34 · 저장된 아이콘 파란 테두리를 화면 픽셀 경계에 맞춰 그린다
    (칸 폭이 70.39px처럼 소수라 inset box-shadow/border는 위·아래·좌·우 두께가
@@ -16310,7 +16262,6 @@ function shopBindPress(){
     shopPress=null;
     if(it.fired){if(e&&e.preventDefault)e.preventDefault();return;}
     var s=STK_BY_ID[it.id];
-    if(s&&window.KR_AUTH&&!KR_AUTH.canUse('deco',it.id)){if(window.KR_UI&&KR_UI.paidToast)KR_UI.paidToast('deco',it.id);return;}
     if(s)appToast('\u2018'+s.name+'\u2019 · 길게 누르면 자주쓰는 내 꾸밈아이콘에 담겨요.');
   });
   page.addEventListener('pointercancel',function(){
@@ -16353,10 +16304,6 @@ function bannerWrite(id){
 function bannerApply(id,announce){
   var b=BANNER_BY_ID[id]||BANNER_BY_ID[BANNER_DEFAULT];
   if(!b)return false;
-  if(window.KR_AUTH&&!KR_AUTH.canUse('banner',b.id)){
-    if(announce!==false&&window.KR_UI&&KR_UI.paidToast)KR_UI.paidToast('banner',b.id);
-    return false;
-  }
   var img=document.getElementById('brandLogo');
   if(img){
     if(img.getAttribute('src')!==b.src)img.setAttribute('src',b.src);
@@ -16376,16 +16323,14 @@ function bannerRenderGrid(){
   var grid=document.getElementById('bannerGrid');
   if(!grid)return;
   var cur=bannerSavedId();
-  if(window.KR_AUTH&&!KR_AUTH.canUse('banner',cur))cur=BANNER_DEFAULT;
   var blank=(5-(BANNERS.length%5))%5;
   grid.innerHTML=BANNERS.map(function(b){
     var on=(b.id===cur);
-    var L=KR_UI.itemInfo('banner',b.id);
-    return '<button type="button" class="shop-item'+(on?' fav':'')+(L.locked?' locked':'')+'" data-banner="'+esc(b.id)+'"'+
-      ' aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(b.name)+L.aria+(on?' · 적용중':'')+'">'+
+    return '<button type="button" class="shop-item'+(on?' fav':'')+'" data-banner="'+esc(b.id)+'"'+
+      ' aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(b.name)+' · 무료'+(on?' · 적용중':'')+'">'+
       '<span class="shop-thumb">'+
         '<img src="'+b.src+'" alt="" draggable="false" loading="lazy">'+
-        L.freeHtml+L.lockHtml+
+        '<b class="shop-free">무료</b>'+
         (on?'<b class="shop-applied">적용중</b>':'')+
       '</span>'+
       '<span class="shop-name">'+esc(b.name)+'</span>'+
@@ -16486,7 +16431,6 @@ function bannerBind(){
       bannerPress=null;
       if(it.fired){if(e&&e.preventDefault)e.preventDefault();return;}
       var b=BANNER_BY_ID[it.id];
-      if(b&&window.KR_AUTH&&!KR_AUTH.canUse('banner',it.id)){if(window.KR_UI&&KR_UI.paidToast)KR_UI.paidToast('banner',it.id);return;}
       if(b)appToast('\u2018'+b.name+'\u2019 · 길게 누르면 상단 배너가 바뀌어요.');
     });
     page.addEventListener('pointercancel',function(){
@@ -16498,11 +16442,7 @@ function bannerBind(){
   if(tb&&!tb.__bn){tb.__bn=1;tb.addEventListener('click',function(){shopSetCat('banner');});}
 }
 function bannerInit(){
-  var ok=bannerApply(bannerSavedId(),false);
-  if(!ok){
-    var d0=BANNER_BY_ID[BANNER_DEFAULT],img0=document.getElementById('brandLogo');
-    if(d0&&img0){img0.setAttribute('src',d0.src);img0.setAttribute('alt','강려크 다이어리 · '+d0.name);img0.setAttribute('data-banner',d0.id);}
-  }
+  bannerApply(bannerSavedId(),false);
   bannerBind();
   shopSetCat(shopCat);
 }
@@ -16545,7 +16485,6 @@ function pstRenderTray(){
   }
 }
 function stkPlace(id){
-  if(window.KR_AUTH&&!KR_AUTH.canUse('deco',id)){if(window.KR_UI&&KR_UI.paidToast)KR_UI.paidToast('deco',id);return;}
   if(!pst.open||!pst.key)return;
   if(pst.cur<=0){pst.cur=1;try{pstGo(1);}catch(e){}}
   if(!stkImage(id))stkImage(id);
@@ -19600,7 +19539,6 @@ function igcAddOv(src,w,h){
 function igcAddIcon(id){
   var s=POST_ICON_BY_ID[id];
   if(!s)return;
-  if(!krCanUse('post',id)){krPaidToast('post',id);return;}
   var n=ST.icons.length;
   ST.icons.push({id:id,x:.5+((n%3)-1)*.06,y:.5+((n%3)-1)*.06,w:IGC_ICON_START,r:0,
     t0:0,t1:(ST.tl&&ST.tl.dur)||0});
@@ -19901,14 +19839,14 @@ function igcPanelIcons(){
     });
     h+='</div>';
   }
-  h+='<div class="igc-pico-scroll"><div class="igc-ovgrid" id="igcOvGrid" aria-label="게시물아이콘 무료 36종 · 유료 16종">';
+  h+='<div class="igc-pico-scroll"><div class="igc-ovgrid" id="igcOvGrid" aria-label="게시물아이콘 무료 52종">';
   POST_ICONS.forEach(function(s){
     var isSel=!!(sel&&sel.id===s.id);
     var fav=favs.indexOf(s.id)>=0;
-    h+='<button type="button" class="igc-ovcell'+(fav?' fav':'')+(isSel?' on':'')+krOvLockCls(s.id)+'" '+
+    h+='<button type="button" class="igc-ovcell'+(fav?' fav':'')+(isSel?' on':'')+'" '+
       'data-igc-icon="'+s.id+'"'+(s.dark?' data-dark="1"':'')+' '+
       'aria-label="'+esc(s.name)+' 붙이기"><img src="'+s.src+'" alt="" draggable="false">'+
-      krOvLockBadge(s.id)+(fav?'<b>★</b>':'')+'</button>';
+      (fav?'<b>★</b>':'')+'</button>';
   });
   h+='</div></div>';
   if(sel){
@@ -21367,7 +21305,6 @@ function picoFavWrite(list){
 function picoFavToggle(id){
   var s=POST_ICON_BY_ID[id];
   if(!s)return false;
-  if(window.KR_AUTH&&!KR_AUTH.canUse('post',id)){if(window.KR_UI&&KR_UI.paidToast)KR_UI.paidToast('post',id);return false;}
   var list=picoFavList(),on=list.indexOf(id)>=0;
   if(on)list=list.filter(function(x){return x!==id;});
   else list.push(id);
@@ -21393,13 +21330,12 @@ function picoRenderGrid(){
   var blank=(5-(POST_ICONS.length%5))%5;
   grid.innerHTML=POST_ICONS.map(function(s){
     var on=favs.indexOf(s.id)>=0;
-    var L=KR_UI.itemInfo('post',s.id);
-    return '<button type="button" class="shop-item'+(on?' fav':'')+(L.locked?' locked':'')+'" data-posticon="'+esc(s.id)+'"'+
+    return '<button type="button" class="shop-item'+(on?' fav':'')+'" data-posticon="'+esc(s.id)+'"'+
       (s.dark?' data-dark="1"':'')+' aria-pressed="'+(on?'true':'false')+'" '+
-      'aria-label="'+esc(s.name)+L.aria+'">'+
+      'aria-label="'+esc(s.name)+' · 무료">'+
       '<span class="shop-thumb">'+
         '<img src="'+s.src+'" alt="" draggable="false" loading="lazy">'+
-        L.freeHtml+L.lockHtml+
+        '<b class="shop-free">무료</b>'+
         (on?'<b class="shop-favbadge">★ 자주씀</b>':'')+
       '</span>'+
       '<span class="shop-name">'+esc(s.name)+'</span>'+
@@ -21457,7 +21393,6 @@ function picoBind(){
       picoPress=null;
       if(it.fired){if(e&&e.preventDefault)e.preventDefault();return;}
       var s=POST_ICON_BY_ID[it.id];
-      if(s&&window.KR_AUTH&&!KR_AUTH.canUse('post',it.id)){if(window.KR_UI&&KR_UI.paidToast)KR_UI.paidToast('post',it.id);return;}
       if(s)appToast('\u2018'+s.name+'\u2019 · 길게 누르면 자주쓰는 내 게시물아이콘에 담겨요.');
     });
     page.addEventListener('pointercancel',function(){
@@ -27229,10 +27164,6 @@ if(typeof window!=='undefined')window.__krV66={open:rv66SheetOpen,close:rv66Shee
     var isDeco = o.hasAttribute('data-sticker');
     var id = isDeco ? o.getAttribute('data-sticker') : o.getAttribute('data-posticon');
     if (!id) return;
-    if (window.KR_AUTH && !KR_AUTH.canUse(isDeco ? 'deco' : 'post', id)) {
-      if (window.KR_UI && KR_UI.paidToast) KR_UI.paidToast(isDeco ? 'deco' : 'post', id);
-      return;
-    }
     openStkSheet(id, isDeco ? 'deco' : 'post', 'shop');
   }, true);
 
@@ -33058,11 +32989,11 @@ window.__v76 = {
 
 /* ================= v79 ================= */
 /* ============================================================
-   v79 · 출시 준비 2단계
+   v80 · 출시 준비 3단계
      ① 로그인 / 회원가입 게이트 (KR_AUTH 인증 모듈 · 빠른 체험 입장)
      ② 프로필 계정 관리 · 이용약관/개인정보처리방침 모달 · 로그아웃 · 회원 탈퇴
      ③ 비공개 운영 모드(신규 가입 차단 · 기본 ON)
-     ④ 아이템상점 유료 잠금 / 운영자 전체 해금 / 테스트용 1일 체험 + 광고 슬롯
+     ④ 아이템상점 모든 아이템 무료 개방 + 내 러닝 포인트(1km = 1P) 배지 + 광고 슬롯
      ⑤ 숏폼 오버레이(얹은 사진) 시간대(t0/t1) · 자석 스냅 · 시간 맞추기
    ============================================================ */
 var V79_LEGAL={
@@ -33079,8 +33010,8 @@ var V79_LEGAL={
     '제3조 (계정)',
     '회원은 카카오톡, 이메일, Apple 또는 빠른 체험 입장으로 로그인할 수 있습니다. 계정 정보는 이용자가 직접 관리하며, 타인에게 계정을 빌려주지 않습니다.',
     '',
-    '제4조 (유료 아이템과 결제)',
-    '아이템상점의 일부 꾸밈아이콘·배너아이콘·게시물아이콘은 유료 아이템(₩1,100·₩2,200)입니다. 결제 기능은 출시 후 연동되며, 연동 전까지는 운영자 계정 전체 해금 또는 테스트용 1일 체험으로 이용할 수 있습니다.',
+    '제4조 (아이템과 러닝 포인트)',
+    '아이템상점의 꾸밈아이콘·배너아이콘·게시물아이콘은 모두 무료로 제공됩니다. 러닝 기록 1km마다 1P씩 러닝 포인트가 자동으로 계산·표시되며, 앞으로 일부 아이템에 포인트가 적용될 수 있습니다. 현재 별도의 결제·현금 거래는 없습니다.',
     '',
     '제5조 (광고)',
     '앱은 서비스를 유지하기 위해 홈 화면 하단 등에 광고 배너를 표시할 수 있습니다. 운영자 계정에는 광고가 표시되지 않습니다.',
@@ -33107,13 +33038,13 @@ var V79_LEGAL={
     '현재 서버 연결 전에는 위 정보가 모두 이 기기의 브라우저 저장 공간(localStorage·IndexedDB)에만 저장되고 외부로 전송되지 않습니다. 서버(로그인·클라우드) 연결 후에는 이용자가 동의한 정보만 해당 서버에 보관됩니다.',
     '',
     '3. 이용 목적',
-    '로그인과 계정 관리, 운동 기록·사진 보관과 화면 표시, 유료 아이템 잠금 확인을 위해서만 이용합니다.',
+    '로그인과 계정 관리, 운동 기록·사진 보관과 화면 표시, 러닝 포인트 계산·표시를 위해서만 이용합니다.',
     '',
     '4. 제3자 제공',
     '이용자의 기록과 프로필을 제3자에게 판매하거나 제공하지 않습니다. 광고 배너(출시 후 Google AdMob 연동 예정)가 표시될 때 광고 사업자의 자체 처리 방침이 적용될 수 있습니다.',
     '',
     '5. 보유 기간과 파괴',
-    '프로필 → [회원 탈퇴]를 하면 로그인 세션·계정 정보·체험 상태가 즉시 삭제되고 로그인 화면으로 돌아갑니다. 기기에 저장된 운동 기록·사진은 이용자가 앱 안에서 삭제할 때까지 남으며, 브라우저 저장 공간을 비우면 함께 삭제됩니다.',
+    '프로필 → [회원 탈퇴]를 하면 로그인 세션·계정 정보가 즉시 삭제되고 로그인 화면으로 돌아갑니다. 기기에 저장된 운동 기록·사진은 이용자가 앱 안에서 삭제할 때까지 남으며, 브라우저 저장 공간을 비우면 함께 삭제됩니다.',
     '',
     '6. 이용자의 권리',
     '이용자는 언제든 자신의 정보를 조회·수정([프로필 편집])·삭제([회원 탈퇴], 기록 삭제)할 수 있고, [설정 → 전체 백업]으로 파일로 내려받을 수 있습니다.',
@@ -33126,10 +33057,6 @@ var V79_LEGAL={
 function krA(){return window.KR_AUTH||null;}
 function krSess(){return krA()?krA().getSession():null;}
 function krIsAdmin(){return !!(krA()&&krA().isAdmin());}
-function krWon(n){return '\u20A9'+Number(n).toLocaleString('en-US');}
-function krPrice(cat,id){return krA()?krA().priceOf(cat,id):0;}
-function krCanUse(cat,id){return !krA()||krA().canUse(cat,id);}
-function krIsPremium(id){return !!(krA()&&krA().isPremium&&krA().isPremium(id));}
 
 function krNameOf(cat,id){
   try{
@@ -33138,36 +33065,14 @@ function krNameOf(cat,id){
     return (POST_ICON_BY_ID[id]||{}).name||id;
   }catch(e){return id;}
 }
-function krItemInfo(cat,id){
-  var p=krPrice(cat,id),admin=krIsAdmin(),trial=!admin&&krA()&&krA().trialActive();
-  var prem=krIsPremium(id)?' · 신규 프리미엄':'';
-  if(!p)return {price:0,locked:false,freeHtml:'<b class="shop-free">0P</b>',lockHtml:'',aria:prem+' · 무료 0P'};
-  var freeHtml='<b class="shop-free paid">'+krWon(p)+'</b>';
-  if(admin)return {price:p,locked:false,freeHtml:freeHtml,lockHtml:'<b class="shop-lock unlock">해금</b>',aria:prem+' · 유료 '+krWon(p)+' · 운영자 전체 해금'};
-  if(trial)return {price:p,locked:false,freeHtml:freeHtml,lockHtml:'<b class="shop-lock unlock">체험</b>',aria:prem+' · 유료 '+krWon(p)+' · 1일 체험 해금'};
-  return {price:p,locked:true,freeHtml:freeHtml,lockHtml:'<b class="shop-lock">잠금</b>',aria:prem+' · 유료 '+krWon(p)+' · 잠금'};
-}
-function krPaidToast(cat,id){
-  var p=krPrice(cat,id),nm=krNameOf(cat,id);
-  appToast('결제 연동 후 이용 가능 · \u2018'+nm+'\u2019 '+krWon(p)+' 유료 아이템이에요. 상점 위 [1일 체험]으로 먼저 써 볼 수 있어요.','err');
-}
-
-/* ---------- 상점 상태 막대 (운영자 전체 해금 / 1일 체험 / 잠금) ---------- */
-function krShopBarSync(){
-  var bar=document.getElementById('shopPlanBar');
-  if(!bar||!krA())return;
-  var admin=krIsAdmin(),trial=!admin&&krA().trialActive(),h='';
-  if(admin){
-    h='<div class="shop-plan admin"><div><b>운영자 전체 해금</b><span>운영자 계정으로 로그인했어요 · 모든 유료 아이템을 무료로 쓸 수 있어요 · 광고 숨김</span></div></div>';
-  }else if(trial){
-    var ms=krA().trialRemainMs(),hh=Math.floor(ms/3600000),mm=Math.floor(ms%3600000/60000);
-    h='<div class="shop-plan"><div><b>1일 체험 해금 중</b><span>남은 시간 '+hh+'시간 '+mm+'분 · 체험 중에는 유료 아이템을 쓸 수 있어요</span></div>'+
-      '<button type="button" class="shop-trial on" id="shopTrialBtn" aria-pressed="true">1일 체험 해제</button></div>';
-  }else{
-    h='<div class="shop-plan"><div><b>유료 아이템 잠금 상태</b><span>결제 연동 후 이용 가능 · 테스트용 1일 체험으로 먼저 써 볼 수 있어요</span></div>'+
-      '<button type="button" class="shop-trial" id="shopTrialBtn" aria-pressed="false">1일 체험 켜기</button></div>';
-  }
-  bar.innerHTML=h;
+/* ---------- 아이템상점 상단 — 내 러닝 포인트 배지 (1km = 1P) ---------- */
+function krShopPointsSync(){
+  var bar=document.getElementById('shopPointsBar');if(!bar)return;
+  var pi=(typeof pointsInfo==='function')?pointsInfo():{km:0,pts:0};
+  var km=(typeof pfKm1==='function')?pfKm1(pi.km):Number(pi.km||0).toFixed(1);
+  var pts=(typeof pfPts1==='function')?pfPts1(pi.pts):String(pi.pts||0);
+  bar.innerHTML='<span class="shop-points-k">내 러닝 포인트: <b class="shop-points-v">'+pts+' P</b></span>'+
+    '<span class="shop-points-sub">1km = 1P · 누적 '+km+'km</span>';
 }
 
 /* ---------- 계정 카드 ---------- */
@@ -33206,7 +33111,7 @@ function krAccountDetail(){
   var s=krSess();if(!s||!krA())return '로그인 정보가 없어요.';
   var i=krAccInfo();
   return '지금 '+i.name+'으로 로그인돼 있어요.\n방식: '+i.meta+
-    (i.admin?'\n역할: 운영자 (모든 유료 아이템 해금 · 광고 숨김)':'\n역할: 일반 회원')+
+    (i.admin?'\n역할: 운영자 (광고 숨김)':'\n역할: 일반 회원')+
     '\n\n비공개 운영 모드: '+(krA().privateMode()?'켜짐 (운영자만 이용)':'꺼짐 (일반 회원 가입·입장 가능)')+
     '\n\n로그아웃·회원 탈퇴·약관은 프로필 화면 맨 위 계정 카드에서 할 수 있어요.';
 }
@@ -33229,26 +33134,11 @@ function krRefreshAd(){
   a.setAttribute('data-role',adm?'admin':'member');
 }
 
-/* ---------- 배너 (잠긴 유료 배너면 기본 배너로 보여 준다) ---------- */
-function krRefreshBanner(){
-  try{
-    if(!krA())return;
-    var id=bannerSavedId();
-    if(krA().canUse('banner',id)){bannerApply(id,false);}
-    else{
-      var d=BANNER_BY_ID[BANNER_DEFAULT],img=document.getElementById('brandLogo');
-      if(d&&img){img.setAttribute('src',d.src);img.setAttribute('alt','강려크 다이어리 · '+d.name);img.setAttribute('data-banner',d.id);}
-      bannerRenderGrid();bannerSnapRingsSoon();
-    }
-  }catch(e){}
-}
-
 /* ---------- 인증 상태가 바뀔 때 화면 전체 반영 ---------- */
 function krAfterAuthChange(){
   try{krRenderAccount();}catch(e){}
   try{krRefreshAd();}catch(e){}
-  try{krRefreshBanner();}catch(e){}
-  try{krShopBarSync();}catch(e){}
+  try{krShopPointsSync();}catch(e){}
   try{if(typeof pageOpen!=='undefined'&&pageOpen==='shop'){shopRender();shopSetCat(shopCat);}}catch(e){}
   try{if(typeof pageOpen!=='undefined'&&pageOpen==='profile')renderProfile();}catch(e){}
 }
@@ -33309,7 +33199,7 @@ function krEnterApp(role){
   krGateNotice('',false);
   try{goHome();}catch(e){}
   krAfterAuthChange();
-  appToast(role==='admin'?'운영자 계정으로 입장했어요 · 모든 유료 아이템 해금 · 광고 숨김':'일반 회원으로 입장했어요','ok');
+  appToast(role==='admin'?'운영자 계정으로 입장했어요 · 광고 숨김':'일반 회원으로 입장했어요','ok');
 }
 function krGateSubmit(){
   var emailEl=document.getElementById('krEmail'),pwEl=document.getElementById('krPw');
@@ -33395,7 +33285,7 @@ function krWithdrawStart(){
     text:'정말 탈퇴하시겠어요?\n로그인 세션과 계정 정보가 지워지고 로그인 화면으로 돌아갑니다.\n이 기기에 저장된 운동 기록·사진은 그대로 남아요.',
     onOk:function(){
       krConfirm({title:'한 번 더 확인해 주세요 (2/2)',danger:true,okLabel:'회원 탈퇴 완료',cancelLabel:'취소',
-        text:'탈퇴를 누르면 되돌릴 수 없어요.\n계정 정보와 1일 체험 상태가 모두 초기화됩니다.\n계속하려면 아래 [회원 탈퇴 완료]를 눌러 주세요.',
+        text:'탈퇴를 누르면 되돌릴 수 없어요.\n계정 정보가 모두 초기화됩니다.\n계속하려면 아래 [회원 탈퇴 완료]를 눌러 주세요.',
         onOk:function(){
           if(!krA())return;
           krA().withdraw();
@@ -33462,16 +33352,6 @@ function krWithdrawStart(){
     }
     var mc=t.closest('[data-kr-modal-close]');
     if(mc){var dd=t.closest('.dlg');if(dd)dd.hidden=true;if(dd&&dd.id==='krConfirmDlg')KR_CONFIRM_CB=null;return;}
-    if(t.closest('#shopTrialBtn')){
-      if(!krA()||krIsAdmin())return;
-      var on=!krA().trialActive();
-      krA().setTrial(on);
-      try{shopRender();shopSetCat(shopCat);}catch(err){}
-      try{krRefreshBanner();}catch(err){}
-      try{krRenderAccount();}catch(err){}
-      appToast(on?'1일 체험을 켰어요 · 24시간 동안 유료 아이템을 써 볼 수 있어요.':'1일 체험을 껐어요 · 유료 아이템이 다시 잠겨요.','ok');
-      return;
-    }
     if(t.closest('#pfLogoutBtn')){krLogout();return;}
     if(t.closest('#pfWithdrawBtn')){krWithdrawStart();return;}
     if(t.closest('#pfTermsBtn')){krOpenLegal('terms');return;}
@@ -33480,46 +33360,12 @@ function krWithdrawStart(){
   },false);
 })();
 
-/* ---------- 게시물아이콘 편집 패널의 잠금 표시 도우미 ---------- */
-function krOvLockCls(id){return krCanUse('post',id)?'':' locked';}
-function krOvLockBadge(id){return krCanUse('post',id)?'':'<b class="igc-ovlock">\u20A9</b>';}
-
-/* ---------- 유료 아이템 사용 가드 (상점 · 편집기 공통) ---------- */
-try{
-  var _v79StkFavToggle=stkFavToggle;
-  stkFavToggle=function(id){
-    if(!krCanUse('deco',id)){krPaidToast('deco',id);return false;}
-    return _v79StkFavToggle.apply(null,arguments);
-  };
-}catch(e){}
-try{
-  var _v79PicoFavToggle=picoFavToggle;
-  picoFavToggle=function(id){
-    if(!krCanUse('post',id)){krPaidToast('post',id);return false;}
-    return _v79PicoFavToggle.apply(null,arguments);
-  };
-}catch(e){}
-try{
-  var _v79StkPlace=stkPlace;
-  stkPlace=function(id){
-    if(!krCanUse('deco',id)){krPaidToast('deco',id);return;}
-    return _v79StkPlace.apply(null,arguments);
-  };
-}catch(e){}
-try{
-  var _v79IgcAddIcon=igcAddIcon;
-  igcAddIcon=function(id){
-    if(!krCanUse('post',id)){krPaidToast('post',id);return;}
-    return _v79IgcAddIcon.apply(null,arguments);
-  };
-}catch(e){}
-
 /* ---------- 바깥 공유 (상점 화면이 쓰는 도우미) ---------- */
 try{
   window.KR_UI={
-    itemInfo:krItemInfo,shopBarSync:krShopBarSync,paidToast:krPaidToast,
+    pointsSync:krShopPointsSync,
     renderAccount:krRenderAccount,openLegal:krOpenLegal,accountDetail:krAccountDetail,
-    togglePrivate:krTogglePrivate,refreshAd:krRefreshAd,refreshBanner:krRefreshBanner
+    togglePrivate:krTogglePrivate,refreshAd:krRefreshAd
   };
 }catch(e){}
 
@@ -33532,43 +33378,64 @@ function v79OvName(o,i){return '얹은 사진'+(i+1);}
    v79 · 테스트 · 바깥 연결
    ============================================================ */
 try{
-  window.__krV79={
+  window.__krV80={
     auth:function(){return krA()?krA().state():null;},
     session:krSess,
     enter:krEnterApp,
     gate:function(){
       var g=document.getElementById('krGate'),n=document.getElementById('krGateNotice'),q=document.getElementById('krQuickLock');
       var wrap=g?g.querySelector('.kr-gate-wrap'):null;
+      var mark=g?g.querySelector('.kr-gate-mark'):null,ttl=g?g.querySelector('.kr-gate-title'):null;
+      var mk=mark?mark.getBoundingClientRect():null,tt=ttl?ttl.getBoundingClientRect():null;
+      var gs=g?getComputedStyle(g):null;
       return {hidden:!!(g&&g.hidden),tab:KR_GATE_TAB,notice:n?String(n.textContent||''):'',noticeHidden:!!(n&&n.hidden),
         noticeCls:n?n.className:'',quickLockHidden:!!(q&&q.hidden),signupOnlyHidden:!!(document.getElementById('krSignupOnly')||{}).hidden,
         submitTxt:(document.getElementById('krEmailSubmit')||{}).textContent||'',
         docW:document.documentElement.scrollWidth,winW:window.innerWidth,
-        scrollH:g?g.scrollHeight:0,clientH:g?g.clientHeight:0,wrapW:wrap?Math.round(wrap.getBoundingClientRect().width):0};
+        scrollH:g?g.scrollHeight:0,clientH:g?g.clientHeight:0,scrollTop:g?g.scrollTop:0,
+        gateTop:g?Math.round(g.getBoundingClientRect().top):null,
+        wrapW:wrap?Math.round(wrap.getBoundingClientRect().width):0,
+        justify:gs?gs.justifyContent:null,overflowY:gs?gs.overflowY:null,padTop:gs?gs.paddingTop:null,
+        markTop:mk?Math.round(mk.top):null,markBottom:mk?Math.round(mk.bottom):null,markH:mk?Math.round(mk.height):null,
+        titleTop:tt?Math.round(tt.top):null,titleBottom:tt?Math.round(tt.bottom):null,titleTxt:ttl?ttl.textContent:''};
     },
     gateTab:krGateSetTab,
     privateMode:function(){return krA()?krA().privateMode():null;},
     setPrivateMode:function(on){var r=krA().setPrivateMode(!!on);krRenderAccount();krGateSyncPrivate();return r;},
     togglePrivate:krTogglePrivate,
-    setTrial:function(on){var r=krA().setTrial(!!on);krShopBarSync();try{shopRender();shopSetCat(shopCat);}catch(e){}try{krRefreshBanner();}catch(e){}return r;},
-    trialActive:function(){return !!(krA()&&krA().trialActive());},
-    trialRemainMs:function(){return krA()?krA().trialRemainMs():0;},
-    price:krPrice,canUse:krCanUse,itemInfo:krItemInfo,
+    points:function(){
+      var pi=(typeof pointsInfo==='function')?pointsInfo():{km:0,pts:0,level:1};
+      var t=function(id){var e=document.getElementById(id);return e?String(e.textContent||'').replace(/\s+/g,' ').trim():null;};
+      return {km:+pi.km.toFixed(2),pts:pi.pts,getRunPoints:(typeof getRunPoints==='function')?getRunPoints():null,
+        perKm:(typeof RUN_POINT_PER_KM!=='undefined')?RUN_POINT_PER_KM:null,
+        shopBadge:t('shopPointsBar'),profileKpi:t('pfPoints'),profileBadge:t('pfPointBadge'),
+        tierPts:t('pfTierPts'),tierKm:t('pfTierKm'),
+        trialKeys:Object.keys(localStorage).filter(function(k){return k.indexOf('kangryeok_paid_trial')>=0;})};
+    },
     shop:function(){
       var pg=document.getElementById('page-shop');
-      var paid=[],locked=[],unlocked=[];
-      Array.prototype.forEach.call(document.querySelectorAll('#page-shop .shop-item'),function(b){
-        var cls=b.className;
-        var aria=b.getAttribute('aria-label')||'';
-        if(aria.indexOf('유료')>=0){
-          paid.push(b.getAttribute('data-sticker')||b.getAttribute('data-banner')||b.getAttribute('data-posticon'));
-          if(cls.indexOf('locked')>=0)locked.push(1);else unlocked.push(1);
-        }
+      var items=[].slice.call(document.querySelectorAll('#page-shop .shop-item'));
+      var free=0,locked=0,price=0,paidAria=0;
+      items.forEach(function(b){
+        if((b.className||'').indexOf('locked')>=0)locked++;
+        var f=b.querySelector('.shop-free');
+        if(f&&String(f.textContent||'').indexOf('무료')>=0)free++;
+        var th=b.querySelector('.shop-thumb');
+        if(th&&/[\u20A9]/.test(th.textContent||''))price++;
+        if((b.getAttribute('aria-label')||'').indexOf('유료')>=0)paidAria++;
       });
       var q=function(s){return document.querySelector(s);};
-      return {open:!!(pg&&!pg.hidden),cat:(typeof shopCat!=='undefined')?shopCat:'',paid:paid.length,locked:locked.length,unlocked:unlocked.length,
-        plan:(q('#shopPlanBar')||{}).textContent||'',planCls:(q('#shopPlanBar .shop-plan')||{}).className||'',
-        trialBtn:(q('#shopTrialBtn')||{}).textContent||'',trialBtnOn:!!(q('#shopTrialBtn')&&q('#shopTrialBtn').classList.contains('on')),
-        planAdmin:!!q('#shopPlanBar .shop-plan.admin'),
+      var ptxt=(q('#shopPointsBar')||{}).textContent||'';
+      var tabs=[].slice.call(document.querySelectorAll('#page-shop .shop-tab')).map(function(b){return String(b.textContent||'').replace(/\s+/g,' ').trim();});
+      var pgTxt=String((pg&&pg.textContent)||'');
+      var bad=pgTxt.match(/([\u20A9]|유료|잠금|결제 연동|1일 체험|운영자 전체 해금)/);
+      return {open:!!(pg&&!pg.hidden),cat:(typeof shopCat!=='undefined')?shopCat:'',total:items.length,free:free,locked:locked,price:price,
+        paidAria:paidAria,lockBadge:document.querySelectorAll('#page-shop .shop-lock').length,
+        trialBtn:!!q('#shopTrialBtn'),planAdmin:!!q('#shopPlanBar .shop-plan.admin'),planBar:!!q('#shopPlanBar'),
+        points:ptxt.replace(/\s+/g,' ').trim(),pointBar:!!q('#shopPointsBar'),tabs:tabs,badText:bad?bad[1]:null,
+        decoTotal:(typeof STICKERS!=='undefined')?STICKERS.length:0,
+        bannerTotal:(typeof BANNERS!=='undefined')?BANNERS.length:0,
+        postTotal:(typeof POST_ICONS!=='undefined')?POST_ICONS.length:0,
         docW:document.documentElement.scrollWidth,winW:window.innerWidth};
     },
     shopCat:function(c){try{shopSetCat(c);}catch(e){}} ,
@@ -33582,11 +33449,12 @@ try{
         txt:String(a.textContent||'').replace(/\s+/g,' ').trim()};
     },
     profile:function(){
-      var t=function(id){var e=document.getElementById(id);return e?String(e.textContent||'').trim():null;};
+      var t=function(id){var e=document.getElementById(id);return e?String(e.textContent||'').replace(/\s+/g,' ').trim():null;};
       var sw=document.getElementById('pfPrivSwitch');
       return {name:t('pfAccName'),meta:t('pfAccMeta'),badge:t('pfAccBadge'),badgeHidden:!!(document.getElementById('pfAccBadge')||{}).hidden,
         privOn:!!(sw&&sw.getAttribute('aria-checked')==='true'),privDisabled:!!(sw&&sw.disabled),privDesc:t('pfPrivDesc'),
         setPrivateState:t('setPrivateState'),
+        pointsKpi:t('pfPoints'),pointBadge:t('pfPointBadge'),tierPts:t('pfTierPts'),tierKm:t('pfTierKm'),
         has:{terms:!!document.getElementById('pfTermsBtn'),privacy:!!document.getElementById('pfPrivacyBtn'),logout:!!document.getElementById('pfLogoutBtn'),withdraw:!!document.getElementById('pfWithdrawBtn')},
         docW:document.documentElement.scrollWidth,winW:window.innerWidth};
     },
@@ -33625,6 +33493,7 @@ try{
     guide:function(){return window.__v78?window.__v78.guide():null;},
     bub:function(){return window.__v78?window.__v78.bub():null;}
   };
+  window.__krV79=window.__krV80;
 }catch(e){}
 
 /* ---------- 시작: 세션이 있으면 게이트를 바로 닫고, 없으면 게이트를 띄운다 ---------- */
@@ -33641,7 +33510,7 @@ try{
   }catch(e){}
 })();
 
-/* ================= /v79 ================= */
+/* ================= /v80 ================= */
 })();
 
 })();
