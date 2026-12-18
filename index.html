@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<link rel="manifest" href="manifest.webmanifest?v=84">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=84">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=84">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=84">
+<link rel="manifest" href="manifest.webmanifest?v=85">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=85">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=85">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=85">
 <title>강려크 다이어리</title>
 <style>
 :root{
@@ -7157,7 +7157,7 @@ body.kr-gate-open{overflow:hidden}
 
     <div class="igc-p2" id="igcP2" hidden>
       <div class="igc-work" id="igcWork">
-        <div class="igc-rail" id="igcTools" role="group" aria-label="편집 메뉴 7종">
+        <div class="igc-rail" id="igcTools" role="group" aria-label="편집 메뉴">
           <button type="button" class="igc-tool" data-igc-tool="text" aria-label="텍스트" aria-pressed="false">
             <span class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 19.2 12 4.9l6.8 14.3"/><path d="M8 13.9h8"/></svg></span>
             <em>텍스트</em></button>
@@ -7179,6 +7179,9 @@ body.kr-gate-open{overflow:hidden}
           <button type="button" class="igc-tool" id="igcToolAudio" data-igc-tool="audio" aria-label="음성" aria-pressed="false" hidden>
             <span class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.1" y="3.2" width="5.8" height="10.8" rx="2.9"/><path d="M5.5 11.4v1a6.5 6.5 0 0 0 13 0v-1"/><path d="M12 18.9v2.1"/><path d="M9.5 21h5"/></svg></span>
             <em>음성</em></button>
+          <button type="button" class="igc-tool" id="igcToolMusic" data-igc-tool="music" aria-label="음악 · BGM" aria-pressed="false" hidden>
+            <span class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 17.5V6.4l9.4-1.9v11.1"/><circle cx="6.9" cy="17.7" r="2.35"/><circle cx="16.3" cy="15.7" r="2.35"/></svg></span>
+            <em>음악</em></button>
           <button type="button" class="igc-tool" id="igcToolRun" data-igc-tool="run" aria-label="러닝기록" aria-pressed="false" hidden>
             <span class="bd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 19.4V13"/><path d="M9.5 19.4V8.6"/><path d="M14.4 19.4v-4.2"/><path d="M19.4 19.4V5.4"/><path d="M3.4 20.8h17.2"/></svg></span>
             <em>러닝기록</em></button>
@@ -7688,7 +7691,7 @@ var TODAY=isoOf(today);
    - 버전 표기: <title>, 드로어 아래, 설정 아래, 앱 정보 첫 줄
    ============================================================ */
 var APP_NAME='강려크 다이어리';
-var APP_DEFAULT_VER=84;
+var APP_DEFAULT_VER=85;
 var APP_DATE='2026.12.18';
 function detectFileVersion(){
   var raw='';
@@ -33014,6 +33017,19 @@ window.__v76 = {
 
 /* ================= v79 ================= */
 /* ============================================================
+   v85 · 무료 러닝·일상 BGM 12곡 탑재 + 숏폼 왼쪽 레일 「음악」 도구
+     ① kangryeok-diary/bgm/bgm_01_sprint.mp3 … bgm_12_trip_drive.mp3
+        (보컬 없는 인스트루멘탈 · 50초 · 96kbps · 합계 6.9MB · base64 아님 · 상대경로 ./bgm/)
+        운동·러닝 4 (질주 신스웨이브·트랩 러닝·파워 록·EDM 하우스)
+        일상·브이로그 4 (아침 어쿠스틱·우쿨렐레 브이로그·반짝이는 팝·도심 산책)
+        감성·카페·여행 4 (노을 시티팝·로파이 · 카페 칠 피아노 · 비 오는 날 로파이 · 여행 드라이브)
+     ② 숏폼 2단계 편집기(일반 숏폼 · 러닝 숏폼 3단계) 왼쪽 레일 맨 아래 「음악」 버튼
+        하단 패널: 분위기 칩(전체 / 운동·러닝 / 일상·브이로그 / 감성·카페·여행) ·
+        곡 카드마다 미리듣기 ▶/⏸ 와 적용 · 내 폰 음악 가져오기 · 적용 해제 ·
+        BGM 볼륨 · 영상 원본 소리 볼륨/음소거 · 타임라인 소리(BGM) 구간 막대
+     ③ 저장 edit.audio.bgmId/src → 1열 피드 · 1열 보기 · 숏폼보관함 재생 (tlPlayerAudio)
+   ============================================================ */
+/* ============================================================
    v84 · 상단 로고 바 기본 아이콘 = 러닝 폼 9번(굵은 볼드 라인 러너)
      ① KANG_LOGO_SRC · 기본 배너 bn3 를 work/running_poses/pose_09.svg base64 로 교체
         (상단 바 40×40 둥근 사각 프레임 · 글자 없음 · 햄버거 메뉴/휴식 타이머 자리 그대로)
@@ -33568,6 +33584,378 @@ try{
   }catch(e){}
 })();
 
+/* ================= v85 ================= */
+
+/* ============================================================
+   v85 · 무료 러닝·일상 BGM 12곡 + 숏폼 왼쪽 메뉴 「음악」 도구
+   · bgm/*.mp3 상대경로(./bgm/bgm_01_sprint.mp3 …) · base64 없음
+   · 분류 칩: 전체 / 운동·러닝 / 일상·브이로그 / 감성·카페·여행
+   · 미리듣기(▶/⏸) · 적용 · 적용 해제 · 내 폰 음악 가져오기
+   · BGM 볼륨 · 영상 원본 소리 볼륨/음소거 · 타임라인 소리 구간 막대
+   · 저장(edit.audio.bgmId/src) → 1열 피드·1열 보기·보관함 재생
+   ============================================================ */
+(function(){
+  var LIVE_BASE='https://kangryeok-terry.github.io/kangryeok-diary/';
+  var CATS=[['all','전체'],['run','운동·러닝'],['daily','일상·브이로그'],['mood','감성·카페·여행']];
+  var TRACKS=[
+    {id:'bgm_01_sprint',file:'bgm_01_sprint.mp3',cat:'run',emoji:'🏃',title:'질주 에너지',desc:'신스웨이브 · 160BPM · 스퍼트'},
+    {id:'bgm_03_hiphop',file:'bgm_03_hiphop.mp3',cat:'run',emoji:'💥',title:'트랩 러닝 비트',desc:'힙합·트랩 · 드럼 강조'},
+    {id:'bgm_05_rock',file:'bgm_05_rock.mp3',cat:'run',emoji:'🎸',title:'파워 록 스퍼트',desc:'파워 록 · 150BPM · 피니시'},
+    {id:'bgm_06_edm',file:'bgm_06_edm.mp3',cat:'run',emoji:'🎉',title:'신나는 EDM',desc:'하우스 · 140BPM · 축제'},
+    {id:'bgm_02_morning',file:'bgm_02_morning.mp3',cat:'daily',emoji:'☀️',title:'아침 브이로그',desc:'어쿠스틱 팝 · 130BPM · 조깅'},
+    {id:'bgm_07_vlog_ukulele',file:'bgm_07_vlog_ukulele.mp3',cat:'daily',emoji:'📷',title:'산뜻한 브이로그',desc:'우쿨렐레 팝 · 115BPM'},
+    {id:'bgm_08_bright_pop',file:'bgm_08_bright_pop.mp3',cat:'daily',emoji:'✨',title:'반짝이는 일상',desc:'트렌디 팝 · 122BPM'},
+    {id:'bgm_09_city_walk',file:'bgm_09_city_walk.mp3',cat:'daily',emoji:'🚶',title:'도심 산책',desc:'펑크·디스코 · 110BPM'},
+    {id:'bgm_04_citypop',file:'bgm_04_citypop.mp3',cat:'mood',emoji:'🌅',title:'노을 로파이',desc:'시티팝·로파이 · 90BPM'},
+    {id:'bgm_10_cafe_piano',file:'bgm_10_cafe_piano.mp3',cat:'mood',emoji:'☕',title:'카페 칠 피아노',desc:'재즈 피아노 · 80BPM'},
+    {id:'bgm_11_rain_lofi',file:'bgm_11_rain_lofi.mp3',cat:'mood',emoji:'🌧️',title:'비 오는 날 로파이',desc:'로파이 힙합 · 78BPM'},
+    {id:'bgm_12_trip_drive',file:'bgm_12_trip_drive.mp3',cat:'mood',emoji:'🚗',title:'여행 드라이브',desc:'시티팝·신스팝 · 112BPM'}
+  ];
+  var BY_ID={};
+  TRACKS.forEach(function(t){BY_ID[t.id]=t;});
+  var BGM_DUR=50;
+  var CAT='all';
+  var PV={id:null,aud:null};
+  var VOL_DEFAULT=1;
+  var PV_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4 18.4 12 8 18.6z"/></svg>';
+  var PV_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.6" y="5.2" width="3.8" height="13.6" rx="1"/><rect x="13.6" y="5.2" width="3.8" height="13.6" rx="1"/></svg>';
+
+  function srcOf(t){return './bgm/'+t.file;}
+  function liveOf(t){return LIVE_BASE+'bgm/'+t.file;}
+  function escS(s){return (typeof esc==='function')?esc(s):String(s==null?'':s);}
+
+  /* ---------- 미리듣기(▶/⏸) — 타임라인과 별개인 임시 소리 ---------- */
+  function pvPaint(){
+    try{
+      Array.prototype.forEach.call(document.querySelectorAll('#igcPanel [data-bgm-pv]'),function(b){
+        var id=b.getAttribute('data-bgm-pv');
+        var on=!!(PV.id===id&&PV.aud&&!PV.aud.paused);
+        b.innerHTML=on?PV_PAUSE:PV_PLAY;
+        b.classList.toggle('on',on);
+        b.setAttribute('aria-pressed',on?'true':'false');
+        var card=b.closest?b.closest('.bgm-card'):null;
+        if(card)card.classList.toggle('pv',on);
+      });
+    }catch(e){}
+  }
+  function stopPv(){
+    if(PV.aud){try{PV.aud.pause();}catch(e){}}
+    PV.id=null;PV.aud=null;
+    pvPaint();
+  }
+  function togglePv(id){
+    var t=BY_ID[id];
+    if(!t)return;
+    if(PV.id===id&&PV.aud){
+      var a=PV.aud;
+      if(a.paused){
+        try{var pr=a.play();if(pr&&pr.catch)pr.catch(function(){pvPaint();});}catch(e){}
+      }else{
+        try{a.pause();}catch(e){}
+      }
+      pvPaint();
+      return;
+    }
+    stopPv();
+    try{
+      var na=new Audio(srcOf(t));
+      na.preload='auto';
+      na.volume=0.9;
+      PV.id=id;PV.aud=na;
+      na.addEventListener('playing',pvPaint);
+      na.addEventListener('pause',pvPaint);
+      na.addEventListener('ended',function(){try{na.currentTime=0;}catch(e){}pvPaint();});
+      na.addEventListener('error',function(){
+        if(na.getAttribute('data-fb')==='1'){if(PV.aud===na)stopPv();return;}
+        na.setAttribute('data-fb','1');
+        try{na.src=liveOf(t);na.load();var p2=na.play();if(p2&&p2.catch)p2.catch(function(){});}catch(e){}
+      });
+      var pr=na.play();
+      if(pr&&pr.catch)pr.catch(function(){pvPaint();});
+    }catch(e){PV.id=null;PV.aud=null;}
+    pvPaint();
+  }
+
+  /* ---------- 적용 / 해제 ---------- */
+  function applyTrack(id){
+    var t=BY_ID[id];
+    if(!t)return;
+    stopPv();
+    var keepVol=(ST.audio&&ST.audio.bgmId&&ST.audio.vol!=null)?tlNum(ST.audio.vol):VOL_DEFAULT;
+    try{if(ST.audio&&ST.audio.blob&&ST.audio.url)URL.revokeObjectURL(ST.audio.url);}catch(e){}
+    try{
+      var au=el('igcAud');
+      if(au){au.pause();au.removeAttribute('src');au.removeAttribute('data-src');au.removeAttribute('data-fb');}
+    }catch(e){}
+    try{igcTlHistPush();}catch(e){}
+    ST.audio={bgmId:t.id,url:srcOf(t),name:t.title,emoji:t.emoji,dur:BGM_DUR,vol:keepVol,start:0,end:0,blob:null};
+    try{igcAudioRange();}catch(e){ST.audio.start=0;ST.audio.end=Math.min(tlNum(ST.tl.dur)||BGM_DUR,BGM_DUR);}
+    try{igcTlPaint();}catch(e){}
+    igcRenderPanel();
+    try{appToast(t.emoji+' '+t.title+' 적용 · 타임라인 소리 막대에서 구간을 조절할 수 있어요.','ok');}catch(e){}
+  }
+  function removeAudio(){
+    if(!ST.audio)return;
+    stopPv();
+    try{
+      var au=el('igcAud');
+      if(au){au.pause();au.removeAttribute('src');au.removeAttribute('data-src');au.load();}
+    }catch(e){}
+    try{if(ST.audio.blob&&ST.audio.url)URL.revokeObjectURL(ST.audio.url);}catch(e){}
+    ST.audio=null;
+    try{igcTlPaint();}catch(e){}
+    igcRenderPanel();
+    try{appToast('적용한 음악을 해제했어요.','ok');}catch(e){}
+  }
+
+  /* ---------- 하단 패널 ---------- */
+  function panelHtml(){
+    var a=ST.audio;
+    var cur=(a&&a.bgmId)?a.bgmId:'';
+    var vol=Math.round((a?tlNum(a.vol==null?1:a.vol):VOL_DEFAULT)*100);
+    var vv=Math.round((ST.vol==null?1:tlNum(ST.vol))*100);
+    var list=TRACKS.filter(function(t){return CAT==='all'||t.cat===CAT;});
+    var status=a?(a.bgmId?('♪ '+escS(a.name)):escS(a.name||'내 음악')):'무료 12곡 · 모두 저작권 무료';
+    var h='<div class="bgm-p" data-bgm-panel="1">';
+    h+='<div class="bgm-toprow">'+
+       '<b class="bgm-h">음악 <i>'+status+'</i></b>'+
+       (a?'<button type="button" class="bgm-del" data-bgm-del="1">적용 해제</button>':'')+
+       '<button type="button" class="bgm-imp" data-igc-act="audio-file">내 폰 음악</button>'+
+       '<button type="button" class="igc-tfold" data-igc-act="tool-close">접기</button>'+
+       '</div>';
+    h+='<div class="bgm-cats" role="tablist" aria-label="음악 분위기">';
+    CATS.forEach(function(c){
+      h+='<button type="button" class="bgm-cat'+(CAT===c[0]?' on':'')+'" data-bgm-cat="'+c[0]+'" role="tab" aria-selected="'+(CAT===c[0]?'true':'false')+'">'+c[1]+'</button>';
+    });
+    h+='</div>';
+    h+='<div class="bgm-list" id="igcBgmList" role="list" aria-label="무료 BGM '+list.length+'곡">';
+    list.forEach(function(t){
+      var on=(cur===t.id);
+      var pvOn=!!(PV.id===t.id&&PV.aud&&!PV.aud.paused);
+      h+='<div class="bgm-card'+(on?' on':'')+(pvOn?' pv':'')+'" role="listitem" data-bgm-row="'+t.id+'" data-bgm-cat-of="'+t.cat+'">'+
+         '<div class="bgm-ctop">'+
+         '<button type="button" class="bgm-pv'+(pvOn?' on':'')+'" data-bgm-pv="'+t.id+'" aria-label="'+escS(t.title+' 미리듣기')+'" aria-pressed="'+(pvOn?'true':'false')+'">'+(pvOn?PV_PAUSE:PV_PLAY)+'</button>'+
+         '<div class="bgm-meta"><b>'+t.emoji+' '+escS(t.title)+'</b><small>'+escS(t.desc)+'</small></div>'+
+         '</div>'+
+         '<button type="button" class="bgm-use'+(on?' on':'')+'" data-bgm-apply="'+t.id+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'적용됨':'적용')+'</button>'+
+         '</div>';
+    });
+    h+='</div>';
+    h+='<div class="bgm-ctlrow">'+
+       '<div class="bgm-ctl"><label for="igcBgmVol">BGM 볼륨</label>'+
+       '<input type="range" id="igcBgmVol" min="0" max="100" step="1" value="'+vol+'" data-bgm-vol="1" aria-label="BGM 볼륨">'+
+       '<b id="igcBgmVolV">'+vol+'</b></div>'+
+       '<div class="bgm-ctl"><label for="igcVidVol">영상 소리</label>'+
+       '<input type="range" id="igcVidVol" min="0" max="100" step="1" value="'+vv+'" data-igc-act="video-vol" aria-label="원본 영상 소리">'+
+       '<b id="igcVidVolV">'+vv+'</b>'+
+       '<button type="button" class="igc-aumute'+(ST.mute?' on':'')+'" data-igc-act="video-mute">'+(ST.mute?'소리 켜기':'음소거')+'</button></div>'+
+       '</div>';
+    return h+'</div>';
+  }
+  function railShowActive(){
+    try{
+      var rail=el('igcTools');
+      if(!rail||rail.hidden)return;
+      var b=rail.querySelector('.igc-tool.on');
+      if(!b)return;
+      var rt=rail.getBoundingClientRect(),rb=b.getBoundingClientRect();
+      if(rb.bottom>rt.bottom-1)rail.scrollTop+=(rb.bottom-rt.bottom+4);
+      else if(rb.top<rt.top+1)rail.scrollTop-=(rt.top-rb.top+4);
+    }catch(e){}
+  }
+
+  /* ---------- 기존 함수 감싸기 ---------- */
+  var _v85RenderPanel=igcRenderPanel;
+  igcRenderPanel=function(){
+    var p=el('igcPanel');
+    if(p&&ST.open&&ST.step===2&&ST.tool==='music'&&!(window.__v73InRunStyle&&window.__v73InRunStyle())){
+      var snap=null;
+      try{snap=igcScrollSnap();}catch(e){}
+      p.hidden=false;
+      p.className='igc-panel igc-p-music';
+      p.innerHTML=panelHtml();
+      try{igcVSizeSync();igcRefit();igcAdjGridSync();}catch(e){}
+      pvPaint();
+      try{if(snap)igcScrollBack(snap);}catch(e){}
+      try{requestAnimationFrame(railShowActive);}catch(e){setTimeout(railShowActive,30);}
+      return;
+    }
+    return _v85RenderPanel.apply(null,arguments);
+  };
+
+  var _v85RefreshTools=igcRefreshTools;
+  igcRefreshTools=function(){
+    var mb=el('igcToolMusic');
+    if(mb){
+      var show=!!(typeof igcTlIsOn==='function'&&igcTlIsOn());
+      mb.hidden=!show;
+      if(!show&&ST.tool==='music'){ST.tool='';}
+    }
+    _v85RefreshTools.apply(null,arguments);
+    if(ST.tool!=='music'||!ST.open)stopPv();
+  };
+
+  var _v85Close=igcClose;
+  igcClose=function(){stopPv();return _v85Close.apply(null,arguments);};
+  var _v85Step=igcStep;
+  igcStep=function(){stopPv();return _v85Step.apply(null,arguments);};
+  var _v85TlPlay=igcTlPlay;
+  igcTlPlay=function(){stopPv();return _v85TlPlay.apply(null,arguments);};
+
+  var _v85AudioSet=igcAudioSet;
+  igcAudioSet=function(){stopPv();return _v85AudioSet.apply(null,arguments);};
+
+  var _v85EditPayload=editPayload;
+  editPayload=function(){
+    var o=_v85EditPayload.apply(null,arguments);
+    if(o&&o.audio&&ST.audio){
+      o.audio.dur=tlNum(ST.audio.dur)||BGM_DUR;
+      if(ST.audio.bgmId&&BY_ID[ST.audio.bgmId]){
+        o.audio.bgmId=ST.audio.bgmId;
+        o.audio.src=srcOf(BY_ID[ST.audio.bgmId]);
+      }
+    }
+    return o;
+  };
+
+  /* 편집기 속 소리 — ./bgm 이 없으면(로컬 파일로 열었을 때) 라이브 주소로 한 번만 */
+  var _v85AudEl=igcTlAudEl;
+  igcTlAudEl=function(){
+    var a=_v85AudEl.apply(null,arguments);
+    if(a&&!a.__v85err){
+      a.__v85err=1;
+      a.addEventListener('error',function(){
+        if(!ST.audio||!ST.audio.bgmId||!BY_ID[ST.audio.bgmId])return;
+        if(a.getAttribute('data-fb')==='1')return;
+        a.setAttribute('data-fb','1');
+        try{a.src=liveOf(BY_ID[ST.audio.bgmId]);a.load();}catch(e){}
+      });
+    }
+    return a;
+  };
+
+  /* 타임라인 소리 막대 — BGM 이면 파랑·보라 막대 + ♪ 표시 */
+  igcTlPaintAudio=function(){
+    var row=el('igcTLAud');
+    if(!row)return;
+    var a=ST.audio,d=tlNum(ST.tl.dur)||0;
+    if(!a){
+      row.hidden=true;
+      row.style.height='';
+      rv62ClearHTML(row);
+      return;
+    }
+    if(row.hidden){row.hidden=false;row.style.height='';}
+    var s=tlPct(a.start),e2=tlPct(a.end||d);
+    var isBgm=!!a.bgmId;
+    var nm=(isBgm?'♪ ':'')+String(a.name||'오디오');
+    var h='<b class="igc-tl-aubar'+(isBgm?' bgm':'')+'" data-igc-tl="audio"'+(isBgm?' data-bgm-id="'+escS(a.bgmId)+'"':'')+
+      ' style="left:'+s.toFixed(2)+'%;width:'+Math.max(3,(e2-s)).toFixed(2)+'%">'+
+      '<i class="igc-tl-g l" data-igc-tl="a-l" role="slider" tabindex="0" aria-label="소리 시작"><em>◀</em></i>'+
+      '<span class="igc-tl-anm">'+escS(nm)+'</span>'+
+      '<i class="igc-tl-g r" data-igc-tl="a-r" role="slider" tabindex="0" aria-label="소리 끝"><em>▶</em></i>'+
+      '</b>';
+    rv62HTML(row,h);
+  };
+
+  /* 1열 피드·1열 보기 재생 — BGM 은 파일 대신 ./bgm 주소를 그대로 재생 */
+  tlPlayerAudio=function(e){
+    if(!e||!e.audio)return;
+    var wantId=PLG_REEL_INLINE.id;
+    if(e.audio.mediaId){
+      plgReelMediaGet(e.audio.mediaId,function(hit){
+        if(!hit||!hit.blob)return;
+        if(wantId!==PLG_REEL_INLINE.id||!RV.active)return;
+        try{
+          RV.audUrl=URL.createObjectURL(hit.blob);
+          RV.aud=new Audio(RV.audUrl);
+          RV.aud.volume=Math.max(0,Math.min(1,tlNum(e.audio.vol==null?1:e.audio.vol)));
+          try{RV.aud.muted=!!PLG_REEL_INLINE.muted;}catch(e2){}
+        }catch(err){RV.aud=null;}
+      });
+      return;
+    }
+    var t=(e.audio.bgmId&&BY_ID[e.audio.bgmId])||null;
+    var src=t?srcOf(t):String(e.audio.src||'');
+    if(!src)return;
+    try{
+      RV.audUrl='';
+      var ad=new Audio(src);
+      ad.preload='auto';
+      ad.volume=Math.max(0,Math.min(1,tlNum(e.audio.vol==null?1:e.audio.vol)));
+      ad.muted=!!PLG_REEL_INLINE.muted;
+      ad.setAttribute('data-bgm',t?t.id:(e.audio.bgmId||'file'));
+      ad.addEventListener('error',function(){
+        if(ad.getAttribute('data-fb')==='1')return;
+        ad.setAttribute('data-fb','1');
+        if(t){try{ad.src=liveOf(t);ad.load();}catch(err){}}
+      });
+      RV.aud=ad;
+    }catch(err){RV.aud=null;}
+  };
+
+  /* ---------- 입력 · 클릭 (패널 안에서만) ---------- */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var p=t.closest('#igcPanel');
+    if(!p)return;
+    var root=el('igc');
+    if(!root||root.hidden)return;
+    var cc=t.closest('[data-bgm-cat]');
+    if(cc){
+      e.preventDefault();
+      var k=cc.getAttribute('data-bgm-cat')||'all';
+      if(k!==CAT){CAT=k;igcRenderPanel();}
+      return;
+    }
+    var pb=t.closest('[data-bgm-pv]');
+    if(pb){e.preventDefault();togglePv(pb.getAttribute('data-bgm-pv'));return;}
+    var ab=t.closest('[data-bgm-apply]');
+    if(ab){e.preventDefault();applyTrack(ab.getAttribute('data-bgm-apply'));return;}
+    var db=t.closest('[data-bgm-del]');
+    if(db){e.preventDefault();removeAudio();return;}
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(!t||!t.getAttribute)return;
+    if(t.getAttribute('data-bgm-vol')!=='1')return;
+    var v=Math.max(0,Math.min(100,Number(t.value)||0));
+    var lab=el('igcBgmVolV');
+    if(lab)lab.textContent=String(Math.round(v));
+    if(ST.audio){
+      ST.audio.vol=v/100;
+      var au=el('igcAud');
+      if(au)au.volume=ST.audio.vol;
+      try{igcTlAudSync(ST.tl.playing);}catch(e){}
+    }else VOL_DEFAULT=v/100;
+  });
+
+  /* ---------- 테스트 · 바깥 연결 ---------- */
+  try{
+    window.KR_BGM_TRACKS=TRACKS;
+    window.__krV85={
+      tracks:TRACKS,
+      cats:CATS,
+      cat:function(){return CAT;},
+      setCat:function(c){CAT=c||'all';igcRenderPanel();},
+      pv:function(){return {id:PV.id,playing:!!(PV.aud&&!PV.aud.paused),paused:PV.aud?!!PV.aud.paused:null,t:PV.aud?+tlNum(PV.aud.currentTime).toFixed(2):0,src:PV.aud?(PV.aud.currentSrc||PV.aud.src||''):''};},
+      togglePv:togglePv,stopPv:stopPv,apply:applyTrack,remove:removeAudio,
+      audio:function(){return ST.audio?{bgmId:ST.audio.bgmId||'',name:ST.audio.name,dur:tlNum(ST.audio.dur),start:tlNum(ST.audio.start),end:tlNum(ST.audio.end),vol:ST.audio.vol,url:ST.audio.url||'',blob:!!ST.audio.blob}:null;},
+      player:function(){return RV.aud?{src:(RV.aud.currentSrc||RV.aud.src||''),paused:!!RV.aud.paused,t:+tlNum(RV.aud.currentTime).toFixed(2),vol:RV.aud.volume,muted:!!RV.aud.muted}:null;}
+    };
+    if(window.__krV50&&window.__krV50.tl){
+      var _v85TlAudio=window.__krV50.tl.audio;
+      window.__krV50.tl.audio=function(){
+        var o=_v85TlAudio.apply(null,arguments);
+        if(o&&ST.audio){o.bgmId=ST.audio.bgmId||'';o.url=ST.audio.url||'';o.blob=!!ST.audio.blob;}
+        return o;
+      };
+    }
+  }catch(e){}
+})();
+
+/* ================= /v85 ================= */
 /* ================= /v80 ================= */
 })();
 
@@ -36057,6 +36445,78 @@ else setTimeout(start,0);
     </div>
   </div>
 </div>
+
+
+<style id="v85-style">
+/* ============================================================
+   v85 · 숏폼 편집기 왼쪽 레일 「음악」 도구 + 하단 BGM 패널
+        무료 BGM 12곡(운동·러닝 4 · 일상·브이로그 4 · 감성·카페·여행 4)
+        · 분위기 칩 · 미리듣기(▶/⏸) · 적용/해제 · BGM·영상 볼륨
+   ============================================================ */
+#igcPanel.igc-p-music{padding:6px 9px 7px;max-height:44vh;overflow-y:auto}
+#igc .bgm-p{display:flex;flex-direction:column;gap:4px}
+#igc .bgm-toprow{display:flex;align-items:center;gap:4px;min-height:22px}
+#igc .bgm-h{flex:1 1 auto;min-width:0;display:block;font-size:10.5px;font-weight:900;letter-spacing:-.35px;color:#191f28;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#igc .bgm-h i{font-style:normal;font-size:8.4px;font-weight:800;color:#6b7684;letter-spacing:-.25px}
+#igc .bgm-imp{flex:0 0 auto;height:22px;padding:0 7px;border:1px solid #dbe0e7;border-radius:2px;background:#ffffff;color:#2786e5;
+  font-family:inherit;font-size:9px;font-weight:800;letter-spacing:-.25px;cursor:pointer;white-space:nowrap}
+#igc .bgm-del{flex:0 0 auto;height:22px;padding:0 7px;border:1px solid #f0d4d4;border-radius:2px;background:#ffffff;color:#d64545;
+  font-family:inherit;font-size:9px;font-weight:800;letter-spacing:-.25px;cursor:pointer;white-space:nowrap}
+#igc .bgm-cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
+#igc .bgm-cats::-webkit-scrollbar{display:none}
+#igc .bgm-cat{flex:0 0 auto;height:23px;padding:0 9px;border:1px solid #e5e8eb;border-radius:2px;background:#ffffff;color:#6b7684;
+  font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap}
+#igc .bgm-cat.on{border-color:#2786e5;background:#eaf2fe;color:#1a73e8}
+#igc .bgm-list{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:3px 3px 4px;background:#fbfcfd;border:1px solid #eef1f5;
+  border-radius:2px;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+#igc .bgm-list::-webkit-scrollbar{display:none}
+#igc .bgm-card{flex:0 0 138px;width:138px;display:flex;flex-direction:column;gap:4px;padding:4px 5px 5px;border:1px solid #e5e8eb;
+  border-radius:2px;background:#ffffff;box-sizing:border-box}
+#igc .bgm-card.on{border-color:#2786e5;background:#eef5ff}
+#igc .bgm-card.pv{border-color:#8fbdf3}
+#igc .bgm-ctop{display:flex;align-items:center;gap:5px;min-width:0}
+#igc .bgm-pv{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;padding:0;border:1px solid #d7dee7;border-radius:2px;
+  background:#ffffff;color:#1a73e8;cursor:pointer}
+#igc .bgm-pv svg{width:11px;height:11px;display:block}
+#igc .bgm-pv.on{border-color:#2786e5;background:#eaf2fe}
+#igc .bgm-use.on{background:#2786e5;color:#ffffff}
+#igc .bgm-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.18}
+#igc .bgm-meta b{font-size:10px;font-weight:800;color:#191f28;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#igc .bgm-meta small{font-size:8px;color:#8a94a3;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#igc .bgm-use{width:100%;height:21px;padding:0 6px;border:1px solid #2786e5;border-radius:2px;background:#ffffff;color:#1a73e8;
+  font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:-.25px;cursor:pointer;white-space:nowrap}
+#igc .bgm-ctlrow{display:flex;flex-direction:column;gap:2px}
+#igc .bgm-ctl{display:flex;align-items:center;gap:5px;height:21px}
+#igc .bgm-ctl>label{flex:0 0 45px;font-size:8.4px;font-weight:900;color:#6b7684;letter-spacing:-.3px;white-space:nowrap}
+#igc .bgm-ctl>input[type=range]{flex:1 1 auto;min-width:0;height:15px;accent-color:#2786e5}
+#igc .bgm-ctl>b{flex:0 0 22px;text-align:right;font-size:8.4px;font-weight:800;color:#4e5968}
+#igc .bgm-ctl .igc-aumute{flex:0 0 auto;height:21px;padding:0 7px;border:1px solid #dbe0e7;border-radius:2px;background:#ffffff;color:#4e5968;
+  font-family:inherit;font-size:9px;font-weight:800;letter-spacing:-.25px;cursor:pointer;white-space:nowrap}
+#igc .bgm-ctl .igc-aumute.on{border-color:#2786e5;background:#eaf2fe;color:#1a73e8}
+/* 타임라인 소리(BGM) 막대 — 보라색 위에 파랑 그라데이션으로 구분 */
+#igc .igc-tl-aubar.bgm{background:linear-gradient(90deg,#1a73e8,#6d28d9)}
+@media (max-width:359px){
+  /* 320px 폰 — 패널 높이를 156px 안으로 줄여 왼쪽 레일 8개 도구가 스크롤 없이 다 보이게 */
+  #igcPanel.igc-p-music{padding:4px 8px 5px}
+  #igc .bgm-p{gap:3px}
+  #igc .bgm-toprow{min-height:20px}
+  #igc .bgm-h{font-size:10px}
+  #igc .bgm-imp,#igc .bgm-del{height:20px;padding:0 6px;font-size:8.6px}
+  #igc .bgm-toprow .igc-tfold{height:20px;padding:0 7px}
+  #igc .bgm-cat{height:21px;padding:0 8px;font-size:9px}
+  #igc .bgm-list{padding:2px 2px 3px}
+  #igc .bgm-card{flex-basis:124px;width:124px;padding:3px 4px 4px;gap:3px}
+  #igc .bgm-pv{flex-basis:20px;width:20px;height:20px}
+  #igc .bgm-pv svg{width:10px;height:10px}
+  #igc .bgm-meta b{font-size:9.2px}
+  #igc .bgm-meta small{display:none}
+  #igc .bgm-use{height:19px;font-size:9px}
+  #igc .bgm-ctl{height:19px}
+  #igc .bgm-ctl>label{flex-basis:42px;font-size:8px;letter-spacing:-.45px}
+  #igc .bgm-ctl .igc-aumute{height:19px;padding:0 6px;font-size:8.6px}
+}
+</style>
 
 </body>
 </html>
