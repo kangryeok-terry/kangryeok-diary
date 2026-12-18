@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<link rel="manifest" href="manifest.webmanifest?v=85">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=85">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=85">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=85">
+<link rel="manifest" href="manifest.webmanifest?v=86">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=86">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=86">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=86">
 <title>강려크 다이어리</title>
 <style>
 :root{
@@ -7691,7 +7691,7 @@ var TODAY=isoOf(today);
    - 버전 표기: <title>, 드로어 아래, 설정 아래, 앱 정보 첫 줄
    ============================================================ */
 var APP_NAME='강려크 다이어리';
-var APP_DEFAULT_VER=85;
+var APP_DEFAULT_VER=86;
 var APP_DATE='2026.12.18';
 function detectFileVersion(){
   var raw='';
@@ -33017,6 +33017,21 @@ window.__v76 = {
 
 /* ================= v79 ================= */
 /* ============================================================
+   v86 · 무료 BGM 카테고리당 12곡 · 총 36곡 확장 (기존 12곡 유지 + 24곡 추가)
+     ① 기존 bgm_01_sprint … bgm_12_trip_drive 그대로 (기존 저장 숏폼 호환 100%)
+     ② 신규 bgm_13_interval_techno … bgm_36_starlight_dreampop (보컬 없는 인스트루멘탈 ·
+        50초 · 96kbps · 44.1kHz 스테레오 · 페이드인/아웃 · 파일당 ~600KB · 상대경로 ./bgm/)
+        운동·러닝 +8 → 12 (인터벌 테크노·펑크 디스코·DnB 스퍼트·올드스쿨 붐뱁·일렉트로 록·
+                          라틴 핏·에픽 마라톤·트로피컬 러닝)
+        일상·브이로그 +8 → 12 (주말 브런치 보사노바·인디 팝·햇살 기타 스냅·산책 플럭 신스·
+                               쿠킹/홈카페 재즈·마림바 팝·소풍 왈츠·저녁 마실 칠 팝)
+        감성·카페·여행 +8 → 12 (새벽 앰비언트 피아노·제주 바다 어쿠스틱·네온 야경 신스웨이브·
+                                 재즈 바 색소폰·가을 첼로·피아노·기차 여행 포크·빗소리 로파이2·별빛 드림팝)
+     ③ 「음악」 패널: 카테고리 칩 곡 수 표시 전체(36) / 운동·러닝(12) / 일상·브이로그(12) /
+        감성·카페·여행(12) · 목록 가로 스크롤 스냅 · 적용/재렌더 시 스크롤 위치 유지 ·
+        패널을 열거나 카테고리를 바꾸면 적용된 곡으로 자동 이동
+   ============================================================ */
+/* ============================================================
    v85 · 무료 러닝·일상 BGM 12곡 탑재 + 숏폼 왼쪽 레일 「음악」 도구
      ① kangryeok-diary/bgm/bgm_01_sprint.mp3 … bgm_12_trip_drive.mp3
         (보컬 없는 인스트루멘탈 · 50초 · 96kbps · 합계 6.9MB · base64 아님 · 상대경로 ./bgm/)
@@ -33598,18 +33613,45 @@ try{
   var LIVE_BASE='https://kangryeok-terry.github.io/kangryeok-diary/';
   var CATS=[['all','전체'],['run','운동·러닝'],['daily','일상·브이로그'],['mood','감성·카페·여행']];
   var TRACKS=[
+    /* ---- 운동·러닝 12곡 (기존 4 + v86 신규 8) ---- */
     {id:'bgm_01_sprint',file:'bgm_01_sprint.mp3',cat:'run',emoji:'🏃',title:'질주 에너지',desc:'신스웨이브 · 160BPM · 스퍼트'},
     {id:'bgm_03_hiphop',file:'bgm_03_hiphop.mp3',cat:'run',emoji:'💥',title:'트랩 러닝 비트',desc:'힙합·트랩 · 드럼 강조'},
     {id:'bgm_05_rock',file:'bgm_05_rock.mp3',cat:'run',emoji:'🎸',title:'파워 록 스퍼트',desc:'파워 록 · 150BPM · 피니시'},
     {id:'bgm_06_edm',file:'bgm_06_edm.mp3',cat:'run',emoji:'🎉',title:'신나는 EDM',desc:'하우스 · 140BPM · 축제'},
+    {id:'bgm_13_interval_techno',file:'bgm_13_interval_techno.mp3',cat:'run',emoji:'⏱️',title:'인터벌 테크노',desc:'테크노 · 150BPM · 인터벌'},
+    {id:'bgm_14_funk_disco_run',file:'bgm_14_funk_disco_run.mp3',cat:'run',emoji:'🪩',title:'펑크 디스코 러닝',desc:'펑크 디스코 · 118BPM'},
+    {id:'bgm_15_dnb_sprint',file:'bgm_15_dnb_sprint.mp3',cat:'run',emoji:'⚡',title:'DnB 스퍼트',desc:'드럼앤베이스 · 174BPM'},
+    {id:'bgm_16_oldschool_boom_bap',file:'bgm_16_oldschool_boom_bap.mp3',cat:'run',emoji:'🎧',title:'올드스쿨 붐뱁',desc:'힙합 붐뱁 · 92BPM'},
+    {id:'bgm_17_electro_rock',file:'bgm_17_electro_rock.mp3',cat:'run',emoji:'🤘',title:'일렉트로 록',desc:'파워 록·일렉트로 · 140BPM'},
+    {id:'bgm_18_latin_fit',file:'bgm_18_latin_fit.mp3',cat:'run',emoji:'💃',title:'라틴 핏 리듬',desc:'라틴 살사 · 125BPM'},
+    {id:'bgm_19_epic_marathon',file:'bgm_19_epic_marathon.mp3',cat:'run',emoji:'🏅',title:'에픽 마라톤',desc:'오케스트라 · 120BPM'},
+    {id:'bgm_20_tropical_run',file:'bgm_20_tropical_run.mp3',cat:'run',emoji:'🌴',title:'트로피컬 러닝',desc:'트로피컬 하우스 · 122BPM'},
+    /* ---- 일상·브이로그 12곡 (기존 4 + v86 신규 8) ---- */
     {id:'bgm_02_morning',file:'bgm_02_morning.mp3',cat:'daily',emoji:'☀️',title:'아침 브이로그',desc:'어쿠스틱 팝 · 130BPM · 조깅'},
     {id:'bgm_07_vlog_ukulele',file:'bgm_07_vlog_ukulele.mp3',cat:'daily',emoji:'📷',title:'산뜻한 브이로그',desc:'우쿨렐레 팝 · 115BPM'},
     {id:'bgm_08_bright_pop',file:'bgm_08_bright_pop.mp3',cat:'daily',emoji:'✨',title:'반짝이는 일상',desc:'트렌디 팝 · 122BPM'},
     {id:'bgm_09_city_walk',file:'bgm_09_city_walk.mp3',cat:'daily',emoji:'🚶',title:'도심 산책',desc:'펑크·디스코 · 110BPM'},
+    {id:'bgm_21_brunch_bossa',file:'bgm_21_brunch_bossa.mp3',cat:'daily',emoji:'🥐',title:'주말 브런치 보사노바',desc:'보사노바 · 105BPM'},
+    {id:'bgm_22_indie_pop',file:'bgm_22_indie_pop.mp3',cat:'daily',emoji:'🎵',title:'경쾌한 인디 팝',desc:'인디 팝 · 126BPM'},
+    {id:'bgm_23_sunny_guitar_snap',file:'bgm_23_sunny_guitar_snap.mp3',cat:'daily',emoji:'🌞',title:'햇살 기타 스냅',desc:'어쿠스틱 · 112BPM · 스냅'},
+    {id:'bgm_24_walk_pluck_synth',file:'bgm_24_walk_pluck_synth.mp3',cat:'daily',emoji:'🎹',title:'산책 플럭 신스',desc:'플럭 신스 · 108BPM'},
+    {id:'bgm_25_cooking_cafe_jazz',file:'bgm_25_cooking_cafe_jazz.mp3',cat:'daily',emoji:'🍳',title:'쿠킹·홈카페 재즈',desc:'키친 재즈 · 95BPM'},
+    {id:'bgm_26_marimba_pop',file:'bgm_26_marimba_pop.mp3',cat:'daily',emoji:'🪘',title:'톡톡 마림바 팝',desc:'마림바 · 118BPM'},
+    {id:'bgm_27_picnic_waltz',file:'bgm_27_picnic_waltz.mp3',cat:'daily',emoji:'🧺',title:'소풍 어쿠스틱 왈츠',desc:'왈츠 · 3/4박자'},
+    {id:'bgm_28_evening_chill_pop',file:'bgm_28_evening_chill_pop.mp3',cat:'daily',emoji:'🌆',title:'저녁 마실 칠 팝',desc:'칠 팝 · 100BPM'},
+    /* ---- 감성·카페·여행 12곡 (기존 4 + v86 신규 8) ---- */
     {id:'bgm_04_citypop',file:'bgm_04_citypop.mp3',cat:'mood',emoji:'🌅',title:'노을 로파이',desc:'시티팝·로파이 · 90BPM'},
     {id:'bgm_10_cafe_piano',file:'bgm_10_cafe_piano.mp3',cat:'mood',emoji:'☕',title:'카페 칠 피아노',desc:'재즈 피아노 · 80BPM'},
     {id:'bgm_11_rain_lofi',file:'bgm_11_rain_lofi.mp3',cat:'mood',emoji:'🌧️',title:'비 오는 날 로파이',desc:'로파이 힙합 · 78BPM'},
-    {id:'bgm_12_trip_drive',file:'bgm_12_trip_drive.mp3',cat:'mood',emoji:'🚗',title:'여행 드라이브',desc:'시티팝·신스팝 · 112BPM'}
+    {id:'bgm_12_trip_drive',file:'bgm_12_trip_drive.mp3',cat:'mood',emoji:'🚗',title:'여행 드라이브',desc:'시티팝·신스팝 · 112BPM'},
+    {id:'bgm_29_dawn_ambient_piano',file:'bgm_29_dawn_ambient_piano.mp3',cat:'mood',emoji:'🌌',title:'새벽 앰비언트 피아노',desc:'앰비언트 피아노 · 70BPM'},
+    {id:'bgm_30_jeju_sea_acoustic',file:'bgm_30_jeju_sea_acoustic.mp3',cat:'mood',emoji:'🌊',title:'제주 바다 어쿠스틱',desc:'어쿠스틱 · 92BPM'},
+    {id:'bgm_31_neon_synthwave_chill',file:'bgm_31_neon_synthwave_chill.mp3',cat:'mood',emoji:'🌃',title:'네온 야경 신스웨이브',desc:'신스웨이브 · 96BPM'},
+    {id:'bgm_32_jazz_bar_sax_lofi',file:'bgm_32_jazz_bar_sax_lofi.mp3',cat:'mood',emoji:'🍸',title:'재즈 바 색소폰',desc:'재즈 로파이 · 82BPM'},
+    {id:'bgm_33_autumn_cello_piano',file:'bgm_33_autumn_cello_piano.mp3',cat:'mood',emoji:'🍂',title:'가을 첼로·피아노',desc:'첼로·피아노 · 78BPM'},
+    {id:'bgm_34_train_folk_guitar',file:'bgm_34_train_folk_guitar.mp3',cat:'mood',emoji:'🚂',title:'기차 여행 포크',desc:'포크 기타 · 104BPM'},
+    {id:'bgm_35_rain_lofi_2',file:'bgm_35_rain_lofi_2.mp3',cat:'mood',emoji:'☔',title:'빗소리 로파이 2',desc:'로파이 · 74BPM'},
+    {id:'bgm_36_starlight_dreampop',file:'bgm_36_starlight_dreampop.mp3',cat:'mood',emoji:'🌠',title:'별빛 드림팝',desc:'드림팝 · 88BPM'}
   ];
   var BY_ID={};
   TRACKS.forEach(function(t){BY_ID[t.id]=t;});
@@ -33715,7 +33757,7 @@ try{
     var vol=Math.round((a?tlNum(a.vol==null?1:a.vol):VOL_DEFAULT)*100);
     var vv=Math.round((ST.vol==null?1:tlNum(ST.vol))*100);
     var list=TRACKS.filter(function(t){return CAT==='all'||t.cat===CAT;});
-    var status=a?(a.bgmId?('♪ '+escS(a.name)):escS(a.name||'내 음악')):'무료 12곡 · 모두 저작권 무료';
+    var status=a?(a.bgmId?('♪ '+escS(a.name)):escS(a.name||'내 음악')):('무료 '+TRACKS.length+'곡 · 모두 저작권 무료');
     var h='<div class="bgm-p" data-bgm-panel="1">';
     h+='<div class="bgm-toprow">'+
        '<b class="bgm-h">음악 <i>'+status+'</i></b>'+
@@ -33725,7 +33767,8 @@ try{
        '</div>';
     h+='<div class="bgm-cats" role="tablist" aria-label="음악 분위기">';
     CATS.forEach(function(c){
-      h+='<button type="button" class="bgm-cat'+(CAT===c[0]?' on':'')+'" data-bgm-cat="'+c[0]+'" role="tab" aria-selected="'+(CAT===c[0]?'true':'false')+'">'+c[1]+'</button>';
+      var cn=(c[0]==='all')?TRACKS.length:TRACKS.filter(function(t){return t.cat===c[0];}).length;
+      h+='<button type="button" class="bgm-cat'+(CAT===c[0]?' on':'')+'" data-bgm-cat="'+c[0]+'" role="tab" aria-selected="'+(CAT===c[0]?'true':'false')+'">'+c[1]+'('+cn+')</button>';
     });
     h+='</div>';
     h+='<div class="bgm-list" id="igcBgmList" role="list" aria-label="무료 BGM '+list.length+'곡">';
@@ -33765,10 +33808,17 @@ try{
   }
 
   /* ---------- 기존 함수 감싸기 ---------- */
+  /* v86 — 곡 목록(가로 스크롤) 위치 유지: 적용/재렌더 때 튀지 않고, 패널을 열거나
+     카테고리를 바꾸면 적용된 곡이 보이도록 그 카드로 이동 */
+  var LIST_X=0, LIST_RESET=false, LIST_FOCUS=false;
   var _v85RenderPanel=igcRenderPanel;
   igcRenderPanel=function(){
     var p=el('igcPanel');
     if(p&&ST.open&&ST.step===2&&ST.tool==='music'&&!(window.__v73InRunStyle&&window.__v73InRunStyle())){
+      var wasMusic=!!p.classList.contains('igc-p-music');
+      if(LIST_RESET){LIST_X=0;LIST_FOCUS=true;LIST_RESET=false;}
+      else if(wasMusic){var oldL=el('igcBgmList');if(oldL)LIST_X=oldL.scrollLeft;}
+      else{LIST_X=0;LIST_FOCUS=true;}
       var snap=null;
       try{snap=igcScrollSnap();}catch(e){}
       p.hidden=false;
@@ -33776,6 +33826,15 @@ try{
       p.innerHTML=panelHtml();
       try{igcVSizeSync();igcRefit();igcAdjGridSync();}catch(e){}
       pvPaint();
+      var nl=el('igcBgmList');
+      if(nl){
+        if(LIST_FOCUS){
+          LIST_FOCUS=false;
+          var onC=nl.querySelector('.bgm-card.on');
+          if(onC){var lr=nl.getBoundingClientRect(),or=onC.getBoundingClientRect();nl.scrollLeft=Math.max(0,nl.scrollLeft+(or.left-lr.left)-3);}
+          else nl.scrollLeft=0;
+        }else if(LIST_X>0){nl.scrollLeft=LIST_X;}
+      }
       try{if(snap)igcScrollBack(snap);}catch(e){}
       try{requestAnimationFrame(railShowActive);}catch(e){setTimeout(railShowActive,30);}
       return;
@@ -33906,7 +33965,7 @@ try{
     if(cc){
       e.preventDefault();
       var k=cc.getAttribute('data-bgm-cat')||'all';
-      if(k!==CAT){CAT=k;igcRenderPanel();}
+      if(k!==CAT){CAT=k;LIST_RESET=true;igcRenderPanel();}
       return;
     }
     var pb=t.closest('[data-bgm-pv]');
@@ -36449,8 +36508,9 @@ else setTimeout(start,0);
 
 <style id="v85-style">
 /* ============================================================
-   v85 · 숏폼 편집기 왼쪽 레일 「음악」 도구 + 하단 BGM 패널
-        무료 BGM 12곡(운동·러닝 4 · 일상·브이로그 4 · 감성·카페·여행 4)
+   v86 · 숏폼 편집기 왼쪽 레일 「음악」 도구 + 하단 BGM 패널
+        무료 BGM 36곡(운동·러닝 12 · 일상·브이로그 12 · 감성·카페·여행 12)
+        v86: 칩 곡 수 표시 · 목록 가로 스냅 · 스크롤 위치 유지/적용 곡 포커스
         · 분위기 칩 · 미리듣기(▶/⏸) · 적용/해제 · BGM·영상 볼륨
    ============================================================ */
 #igcPanel.igc-p-music{padding:6px 9px 7px;max-height:44vh;overflow-y:auto}
@@ -36469,10 +36529,11 @@ else setTimeout(start,0);
   font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap}
 #igc .bgm-cat.on{border-color:#2786e5;background:#eaf2fe;color:#1a73e8}
 #igc .bgm-list{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:3px 3px 4px;background:#fbfcfd;border:1px solid #eef1f5;
-  border-radius:2px;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+  border-radius:2px;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-left:3px}
 #igc .bgm-list::-webkit-scrollbar{display:none}
 #igc .bgm-card{flex:0 0 138px;width:138px;display:flex;flex-direction:column;gap:4px;padding:4px 5px 5px;border:1px solid #e5e8eb;
-  border-radius:2px;background:#ffffff;box-sizing:border-box}
+  border-radius:2px;background:#ffffff;box-sizing:border-box;scroll-snap-align:start}
 #igc .bgm-card.on{border-color:#2786e5;background:#eef5ff}
 #igc .bgm-card.pv{border-color:#8fbdf3}
 #igc .bgm-ctop{display:flex;align-items:center;gap:5px;min-width:0}
