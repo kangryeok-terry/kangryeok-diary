@@ -30,7 +30,9 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
-  font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  /* v81 — 앱·영상·광고 등 상업적 이용까지 무료인 OFL 글꼴 + 표준 제네릭만 쓴다.
+     (맑은 고딕·Apple SD Gothic Neo·system-ui·Helvetica/Arial 같은 OS 독점·상용 폰트는 제거) */
+  font-family:'Noto Sans KR','Nanum Gothic',sans-serif;
   overflow-x:hidden}
 body{-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
 body.lock{overflow:hidden}
@@ -7682,7 +7684,7 @@ var TODAY=isoOf(today);
    - 버전 표기: <title>, 드로어 아래, 설정 아래, 앱 정보 첫 줄
    ============================================================ */
 var APP_NAME='강려크 다이어리';
-var APP_DEFAULT_VER=80;
+var APP_DEFAULT_VER=81;
 var APP_DATE='2026.12.18';
 function detectFileVersion(){
   var raw='';
@@ -8434,10 +8436,12 @@ function closeGymEditor(){
  const STYLE_BY_ID=Object.fromEntries(STYLES.map(s=>[s.id,s]));
  const STYLE_KEY='kangryeok_photo_style_v1';
  let curStyle=(()=>{try{const v=localStorage.getItem(STYLE_KEY);return STYLE_BY_ID[v]?v:'classic'}catch(e){return 'classic'}})();
- const SANS='-apple-system,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic",sans-serif';
- const SERIF='Georgia,"Times New Roman","Noto Serif KR",serif';
- const MONO='"SFMono-Regular",Consolas,"Courier New",monospace';
- const SCRIPT='"Segoe Script","Bradley Hand","Snell Roundhand",cursive';
+ /* v81 — 기록 이미지 10종(캔버스)도 100% 상업 무료 OFL 글꼴만. 독점 폰트(Helvetica Neue·
+    Arial·Georgia·Times New Roman·Courier New·Consolas·Segoe Script·Bradley Hand·Snell Roundhand) 제거. */
+ const SANS='"Noto Sans KR",sans-serif';
+ const SERIF='"Noto Serif KR","Nanum Myeongjo",serif';
+ const MONO='"Nanum Gothic Coding",monospace';
+ const SCRIPT='"Nanum Pen Script","Gaegu",cursive';
  function txt(x,s,X,Y,o={}){
   if(s==null||s==='')return;
   x.save();
@@ -9636,7 +9640,7 @@ window.addEventListener('storage',function(e){
    8-2. 프로필 · 설정 · 프로필 편집하기 (v7 신규)
    ============================================================ */
 var PROFILE_KEY='kangryeok_user_profile_v1';
-var DEFAULT_AVATAR='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22a%22%20cx%3D%22.5%22%20cy%3D%22.42%22%20r%3D%22.78%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2333124f%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23150a24%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2304030a%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd9ff%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23c25cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237017e0%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22g%22%20x%3D%22-45%25%22%20y%3D%22-45%25%22%20width%3D%22190%25%22%20height%3D%22190%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2213%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Cg%20opacity%3D%22.42%22%20stroke%3D%22%238a3cff%22%20stroke-width%3D%222%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M20%20196h96l14-20%2016%2044%2018-30%2014%206h182%22%2F%3E%3C%2Fg%3E%3Cg%20filter%3D%22url%28%23g%29%22%3E%3Cpath%20d%3D%22M200%20322%20C%2062%20238%2C%2030%20148%2C%20102%2096%20C%20152%2060%2C%20193%2092%2C%20200%20130%20C%20207%2092%2C%20248%2060%2C%20298%2096%20C%20370%20148%2C%20338%20238%2C%20200%20322%20Z%22%20fill%3D%22none%22%20stroke%3D%22url%28%23h%29%22%20stroke-width%3D%2212%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M200%20322%20C%2062%20238%2C%2030%20148%2C%20102%2096%20C%20152%2060%2C%20193%2092%2C%20200%20130%20C%20207%2092%2C%20248%2060%2C%20298%2096%20C%20370%20148%2C%20338%20238%2C%20200%20322%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffe9ff%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.9%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22200%22%20y%3D%22352%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2212.5%22%20fill%3D%22%23dfc6ff%22%20opacity%3D%22.9%22%3EThis%20is%20the%20heart%20of%20the%20challenger%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22372%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2212.5%22%20fill%3D%22%23c9a9ea%22%20opacity%3D%22.72%22%3EBeating%20louder%20than%20the%20fear%3C%2Ftext%3E%3C%2Fsvg%3E';
+var DEFAULT_AVATAR='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22a%22%20cx%3D%22.5%22%20cy%3D%22.42%22%20r%3D%22.78%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2333124f%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23150a24%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2304030a%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd9ff%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23c25cff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237017e0%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22g%22%20x%3D%22-45%25%22%20y%3D%22-45%25%22%20width%3D%22190%25%22%20height%3D%22190%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2213%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Cg%20opacity%3D%22.42%22%20stroke%3D%22%238a3cff%22%20stroke-width%3D%222%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M20%20196h96l14-20%2016%2044%2018-30%2014%206h182%22%2F%3E%3C%2Fg%3E%3Cg%20filter%3D%22url%28%23g%29%22%3E%3Cpath%20d%3D%22M200%20322%20C%2062%20238%2C%2030%20148%2C%20102%2096%20C%20152%2060%2C%20193%2092%2C%20200%20130%20C%20207%2092%2C%20248%2060%2C%20298%2096%20C%20370%20148%2C%20338%20238%2C%20200%20322%20Z%22%20fill%3D%22none%22%20stroke%3D%22url%28%23h%29%22%20stroke-width%3D%2212%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M200%20322%20C%2062%20238%2C%2030%20148%2C%20102%2096%20C%20152%2060%2C%20193%2092%2C%20200%20130%20C%20207%2092%2C%20248%2060%2C%20298%2096%20C%20370%20148%2C%20338%20238%2C%20200%20322%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffe9ff%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.9%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22200%22%20y%3D%22352%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212.5%22%20fill%3D%22%23dfc6ff%22%20opacity%3D%22.9%22%3EThis%20is%20the%20heart%20of%20the%20challenger%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22372%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212.5%22%20fill%3D%22%23c9a9ea%22%20opacity%3D%22.72%22%3EBeating%20louder%20than%20the%20fear%3C%2Ftext%3E%3C%2Fsvg%3E';
 var COUNTRIES=[
   ['South Korea','🇰🇷','대한민국'],['United States','🇺🇸','미국'],['Japan','🇯🇵','일본'],
   ['China','🇨🇳','중국'],['Taiwan','🇹🇼','대만'],['Hong Kong','🇭🇰','홍콩'],
@@ -9946,6 +9950,7 @@ var SETTINGS_INFO={
     '\n· 활동데이터 — 최근 6·12개월 러닝 거리와 평균 페이스를 그래프로 확인해요.'+
     '\n· 런플랜·일정 — 훈련 계획과 훈련·일반 일정을 관리해요.'+
     '\n· 아이템상점 — 꾸밈아이콘·배너아이콘·게시물아이콘 모든 아이템(신규 4종 포함)을 무료로 쓸 수 있고, 러닝 기록 1km마다 1P씩 쌓이는 내 러닝 포인트를 확인해요.'+
+    '\n· 글꼴 — 앱 판매·영상 제작·광고 수익까지 상업적으로 써도 되는 무료 글꼴(OFL)만 씁니다. 텍스트 글꼴 16종은 Noto Sans KR·Noto Serif KR·나눔 명조·나눔 손글씨·나눔 붓글씨·나눔고딕코딩·검은고딕·주아·개구·Caveat·Pacifico이고, 맑은 고딕·Apple SD Gothic Neo·Helvetica·Arial 같은 기기 전용·유료 글꼴은 쓰지 않아요.'+
     '\n\n로그인 계정·이용약관·개인정보처리방침·비공개 운영 모드·회원 탈퇴는 프로필 화면 맨 위 계정 카드에서, 단위·알림·백업·저장 공간은 설정(⚙)에서 확인할 수 있어요.'+
     '\n운동 기록·프로필·사진은 이 기기의 브라우저 저장 공간에 저장되며, [설정 → 전체 백업]으로 파일로 내려받을 수 있어요.'},
   help:{t:'도움말 · 문의',d:'메뉴(≡)에서 러닝기록장·헬스기록장을 열어 기록을 남기고, 달력 날짜를 누르면 그날 기록을 볼 수 있어요. 프로필은 프로필 화면 오른쪽 위 ⚙(설정) → 프로필 편집에서 바꿀 수 있어요.'}
@@ -12316,7 +12321,7 @@ function plgFavFallbackSrc(ch,col){
   else if(t==='>')t='&gt;';
   var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+
     '<rect width="64" height="64" rx="14" fill="'+col+'"/>'+
-    '<text x="32" y="42" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,\'Malgun Gothic\',sans-serif" '+
+    '<text x="32" y="42" text-anchor="middle" font-family="sans-serif" '+
     'font-size="30" font-weight="800" fill="#ffffff">'+t+'</text></svg>';
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
@@ -17417,7 +17422,7 @@ function schArtLoad(cb){
   im.onerror=function(){fin(false);};
   try{im.src=SCH_HERO_SRC;}catch(e){fin(false);}
 }
-var SCH_CF='"Noto Sans KR","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic","Noto Sans",sans-serif';
+var SCH_CF='"Noto Sans KR",sans-serif';   /* v81 — OFL */
 function schFont(px,w){return (w||900)+' '+px+'px '+SCH_CF;}
 function schCardRows(it){
   var out=[];
@@ -17907,7 +17912,7 @@ else boot();
    ============================================================ */
 (function(){
 'use strict';
-var IGC_FONT='-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif';
+var IGC_FONT='"Noto Sans KR",sans-serif';   /* v81 — OFL */
 var IGC_REF=1000;
 /* ============================================================
    v63 · ① 글자색 27색 = 3페이지 × 9색 (인스타와 같은 배열) + 왼쪽 고정 스포이드
@@ -18160,21 +18165,24 @@ function igcTrashHit(x,y){
 
 /* ---------- v49 · 텍스트 글꼴 16종 (영문 8 · 한글 8) ----------
    글꼴 이름은 홑따옴표로 적는다 — style="..." 속성 안에 그대로 넣기 때문. */
-var IGC_SANS="'Helvetica Neue','Roboto','Malgun Gothic','Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif";
-var IGC_SANS2="'Roboto','Noto Sans KR','Helvetica Neue',Arial,sans-serif";
-var IGC_SERIF="Georgia,'Times New Roman','Noto Serif KR','Nanum Myeongjo',serif";
-var IGC_MONO="'Courier New','Nanum Gothic Coding',monospace";
-var IGC_PEN="'Nanum Pen Script','Gaegu','Segoe Script',cursive";
+/* v81 — 16종 전부 OFL(SIL Open Font License) · 상업적 이용·앱 배포·영상 제작 무료.
+   독점 폰트(Helvetica Neue·Arial·Georgia·Times New Roman·Courier New·Impact·
+   Comic Sans MS·Chalkboard SE·Segoe Script·맑은 고딕·Apple SD Gothic Neo)는 모두 제거. */
+var IGC_SANS="'Noto Sans KR',sans-serif";
+var IGC_SANS2="'Noto Sans KR',sans-serif";
+var IGC_SERIF="'Noto Serif KR','Nanum Myeongjo',serif";
+var IGC_MONO="'Nanum Gothic Coding',monospace";
+var IGC_PEN="'Nanum Pen Script','Gaegu',cursive";
 var IGC_BRUSH="'Nanum Brush Script','Black Han Sans',cursive";
 var IGC_STYLES=[
   {id:'modern',   name:'Modern',        fam:IGC_SANS2,   w:400, it:0, ls:.03,   out:.10},
   {id:'modernb',  name:'Modern Bold',   fam:IGC_SANS2,   w:800, it:0, ls:-.015, out:.11},
   {id:'classic',  name:'Classic',       fam:IGC_SERIF,   w:700, it:0, ls:-.012, out:.11},
   {id:'classicl', name:'Classic Light', fam:IGC_SERIF,   w:300, it:0, ls:.028,  out:.10},
-  {id:'signature',name:'Signature',     fam:"'Caveat','Pacifico','Nanum Pen Script','Segoe Script',cursive", w:400, it:1, ls:.01, out:.10},
+  {id:'signature',name:'Signature',     fam:"'Caveat','Pacifico','Nanum Pen Script',cursive", w:400, it:1, ls:.01, out:.10},
   {id:'editor',   name:'Editor',        fam:IGC_MONO,    w:600, it:0, ls:.04,   out:.10},
-  {id:'poster',   name:'Poster',        fam:"'Black Han Sans',Impact,'Arial Black','Noto Sans KR',sans-serif", w:900, it:0, ls:0, out:.22},
-  {id:'bubble',   name:'Bubble',        fam:"'Jua','Comic Sans MS','Chalkboard SE','Noto Sans KR',sans-serif", w:400, it:0, ls:.008, out:.18},
+  {id:'poster',   name:'Poster',        fam:"'Black Han Sans','Noto Sans KR',sans-serif", w:900, it:0, ls:0, out:.22},
+  {id:'bubble',   name:'Bubble',        fam:"'Jua','Noto Sans KR',sans-serif", w:400, it:0, ls:.008, out:.18},
   {id:'gothic',   name:'기본 고딕',      fam:IGC_SANS,    w:400, it:0, ls:-.03,  out:.10},
   {id:'gothicb',  name:'굵은 고딕',      fam:IGC_SANS,    w:900, it:0, ls:.015,  out:.11},
   {id:'myeongjo', name:'명조',           fam:IGC_SERIF,   w:700, it:0, ls:.012,  out:.11},
@@ -18287,9 +18295,9 @@ var IGC_GOOGLE_CSS='https://fonts.googleapis.com/css2?'+
   'family=Black+Han+Sans&family=Caveat:wght@400;600&family=Gaegu:wght@300;400;700'+
   '&family=Jua&family=Nanum+Brush+Script&family=Nanum+Gothic+Coding'+
   '&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script'+
-  '&family=Noto+Serif+KR:wght@300;400;700;900&family=Pacifico&display=swap';
-var IGC_WEB_FAMS=['Jua','Gaegu','Black Han Sans','Nanum Brush Script','Nanum Pen Script',
-  'Caveat','Pacifico','Noto Serif KR','Nanum Myeongjo','Nanum Gothic Coding'];
+  '&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@300;400;700;900&family=Pacifico&display=swap';
+var IGC_WEB_FAMS=['Noto Sans KR','Jua','Gaegu','Black Han Sans','Nanum Brush Script','Nanum Pen Script',
+  'Caveat','Pacifico','Noto Serif KR','Nanum Myeongjo','Nanum Gothic Coding'];   /* v81 — 11종 모두 OFL */
 var igcFontState={started:0,state:'idle',loaded:0};
 function igcLoadWebFonts(){
   if(igcFontState.started)return;
@@ -21760,7 +21768,7 @@ function v73TextW(txt,cs){
   try{
     if(!V73_CV)V73_CV=document.createElement('canvas');
     var x=V73_CV.getContext('2d');
-    x.font=(cs.fontStyle||'normal')+' '+(cs.fontWeight||'800')+' '+(cs.fontSize||'8.6px')+' '+(cs.fontFamily||'system-ui');
+    x.font=(cs.fontStyle||'normal')+' '+(cs.fontWeight||'800')+' '+(cs.fontSize||'8.6px')+' '+(cs.fontFamily||'sans-serif');
     return x.measureText(String(txt)).width;
   }catch(e){return String(txt).length*5.6;}
 }
@@ -32988,6 +32996,12 @@ window.__v76 = {
 
 
 /* ================= v79 ================= */
+/* ============================================================
+   v81 · 글꼴 저작권 전수 점검 — 앱·영상·광고 상업 이용까지 무료인 OFL 글꼴만 남김
+     ① 본문 UI·캔버스·SVG·글꼴 선택 16종의 글꼴 이름 전수 추출 후 독점 폰트 제거
+     ② 텍스트 글꼴 16종 = 100% OFL (Noto Sans/Serif KR · 나눔 4종 · 검은고딕 · 주아 · 개구 · Caveat · Pacifico)
+     ③ 기본 fallback 은 표준 제네릭(sans-serif/serif/monospace/cursive)만
+   ============================================================ */
 /* ============================================================
    v80 · 출시 준비 3단계
      ① 로그인 / 회원가입 게이트 (KR_AUTH 인증 모듈 · 빠른 체험 입장)
