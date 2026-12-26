@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>강려크 다이어리 사용 매뉴얼</title>
+<meta name="description" content="앱 설치 없이 바로 보는 8장 사용 안내 — 강려크 다이어리 사용 매뉴얼">
+<meta name="theme-color" content="#1a73e8">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kangryeok-terry.github.io/kangryeok-diary/manual/">
+<link rel="icon" type="image/png" href="../icon-192.png?v=137">
+<link rel="apple-touch-icon" href="../icon-192.png?v=137">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="강려크 다이어리">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="강려크 다이어리 사용 매뉴얼">
+<meta property="og:description" content="앱 설치 없이 바로 보는 8장 사용 안내">
+<meta property="og:url" content="https://kangryeok-terry.github.io/kangryeok-diary/manual/">
+<meta property="og:image" content="https://kangryeok-terry.github.io/kangryeok-diary/og-image.png?v=137">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="강려크 다이어리 — 운동기록 · 런플랜 · 포토로그 · 숏폼을 한번에">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="강려크 다이어리 사용 매뉴얼">
+<meta name="twitter:description" content="앱 설치 없이 바로 보는 8장 사용 안내">
+<meta name="twitter:image" content="https://kangryeok-terry.github.io/kangryeok-diary/og-image.png?v=137">
+<meta name="twitter:image:alt" content="강려크 다이어리 — 운동기록 · 런플랜 · 포토로그 · 숏폼을 한번에">
+
+<style>
+/* ============================================================
+   강려크 다이어리 · 사용 매뉴얼 (웹 · 앱 설치 없이 바로 보기)
+   흰색 / 파랑 #1a73e8 / 남색 #0f172a / 초록 #12b886 · 각진 모서리(radius 0)
+   ============================================================ */
+:root{
+  --blue:#1a73e8; --blue-d:#1558b0; --blue-l:#e9f1fe;
+  --ink:#0f172a; --navy:#101828; --muted:#667085; --mid:#344054;
+  --line:#e2e8f0; --line2:#cfd6e0; --bg:#f5f7fa; --green:#12b886;
+  --hd-h:56px; --ab-h:58px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  background:#fff;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:14px;line-height:1.5;letter-spacing:-.2px;
+  word-break:keep-all;overflow-x:hidden;
+  padding-bottom:calc(var(--ab-h) + env(safe-area-inset-bottom,0px) + 10px);
+  -webkit-tap-highlight-color:transparent;
+}
+body.lb-open{overflow:hidden}
+body.single-on .intro{display:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font-family:inherit}
+img{max-width:100%}
+[hidden]{display:none !important}
+
+/* ---------- 헤더 ---------- */
+.hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.hd::before{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--blue) 0 72%,var(--green) 72% 100%)}
+.hd-in{max-width:1040px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.hd-brand{display:flex;align-items:center;flex:0 0 auto;text-decoration:none}
+.hd-brand img{display:block;height:20px;width:auto}
+.hd-title{font-size:13px;font-weight:900;letter-spacing:-.4px;color:var(--navy);padding-left:10px;border-left:2px solid var(--blue);line-height:1.1}
+.hd-count{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:26px;padding:0 8px;
+  border:1px solid var(--line2);background:var(--bg);font-size:11.5px;font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:0}
+.hd-mode{display:flex;flex:1 1 100%;min-width:0}
+@media (min-width:620px){.hd-mode{flex:0 0 auto;margin-left:12px}}
+.hd-mode button{flex:1 1 0;height:34px;padding:0 10px;border:1px solid var(--line2);border-radius:0;background:#fff;
+  font-size:11.5px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap;letter-spacing:-.3px}
+.hd-mode button + button{border-left:0}
+.hd-mode button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.hd-mode button.on + button{border-left:1px solid var(--blue)}
+
+/* ---------- 인트로 ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+.intro{padding:16px 14px 6px}
+.intro-k{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:900;letter-spacing:1.4px;color:var(--blue)}
+.intro-k i{display:inline-block;width:8px;height:8px;background:var(--blue)}
+.intro h1{margin:8px 0 0;font-size:23px;line-height:1.22;font-weight:900;letter-spacing:-1px;color:var(--navy)}
+.intro-bar{width:74px;height:4px;background:var(--blue);margin:10px 0 0;position:relative}
+.intro-bar::after{content:"";position:absolute;left:74px;top:0;width:26px;height:4px;background:var(--green)}
+.intro p{margin:10px 0 0;font-size:12.5px;color:var(--mid);line-height:1.6;font-weight:600}
+.intro-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.intro-chips span{display:inline-flex;align-items:center;height:26px;padding:0 9px;border:1px solid var(--line);background:var(--bg);font-size:10.5px;font-weight:800;color:var(--blue);letter-spacing:-.2px}
+.intro-chips span.d{background:var(--navy);border-color:var(--navy);color:#fff}
+.intro-tip{display:flex;align-items:center;gap:6px;margin-top:12px;padding:9px 10px;border:1px solid #c7dbfb;background:#f4f8ff;
+  font-size:11.5px;font-weight:700;color:#1d4f91;line-height:1.55}
+.intro-tip svg{flex:0 0 auto;width:15px;height:15px}
+
+/* ---------- 전체 스크롤 모드 ---------- */
+.sec-hd{display:flex;align-items:center;gap:8px;margin:18px 0 8px;padding:0}
+.sec-hd i{width:3px;height:14px;background:var(--blue)}
+.sec-hd b{font-size:13px;font-weight:900;color:var(--navy);letter-spacing:-.4px}
+.sec-hd em{font-style:normal;margin-left:auto;font-size:9.5px;font-weight:900;letter-spacing:1.1px;color:var(--blue)}
+.slide{margin:0 0 14px;border:1px solid var(--line);background:#fff}
+.slide.on{border-color:#b9d2f8;box-shadow:0 0 0 1px #b9d2f8}
+.slide-cap{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:#fff}
+.slide-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 7px;background:var(--navy);
+  color:#fff;font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.slide.on .slide-num{background:var(--blue)}
+.slide-ttl{font-size:12px;font-weight:800;color:var(--navy);letter-spacing:-.3px;line-height:1.3;min-width:0}
+.slide-zoom{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--blue);white-space:nowrap}
+.slide-zoom svg{width:13px;height:13px}
+.slide-btn{display:block;width:100%;padding:0;margin:0;border:0;background:#fff;cursor:zoom-in;line-height:0}
+.slide-btn img{display:block;width:100%;height:auto;aspect-ratio:1734/975;background:#f5f7fa}
+
+/* ---------- 한 장씩 보기 모드 ---------- */
+.single-stage{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-width:none}
+.single-stage::-webkit-scrollbar{display:none}
+.single-item{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;padding:12px 14px 10px;min-width:0}
+.single-item img{display:block;width:100%;height:auto;aspect-ratio:1734/975;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.single-cap{display:flex;align-items:center;gap:8px;margin-top:9px}
+.single-cap .slide-num{background:var(--blue)}
+.single-cap b{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+.single-ctrl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;max-width:1040px;margin:0 auto;padding:12px 14px 2px}
+.single-ctrl button{height:46px;border:1px solid var(--line2);border-radius:0;background:#fff;font-size:12.5px;font-weight:900;color:var(--navy);cursor:pointer;letter-spacing:-.3px}
+.single-ctrl button:disabled{opacity:.35;cursor:default}
+.single-ctrl .go{background:var(--navy);border-color:var(--navy);color:#fff}
+.single-ctrl .pos{font-size:13px;font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums;padding:0 6px;white-space:nowrap}
+.single-dots{display:flex;justify-content:center;gap:4px;padding:10px 14px 2px;flex-wrap:wrap}
+.single-dots button{width:24px;height:20px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.single-dots button::before{content:"";position:absolute;left:2px;right:2px;top:8px;height:4px;background:#d5dce6}
+.single-dots button.on::before{background:var(--blue)}
+
+/* ---------- 하단 고정 액션 바 ---------- */
+.actbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);
+  padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px))}
+.actbar-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.actbar a,.actbar button{display:flex;align-items:center;justify-content:center;gap:5px;height:44px;min-width:0;padding:0 4px;
+  border:1px solid var(--line2);border-radius:0;background:#fff;font-family:inherit;font-size:11.5px;font-weight:900;color:var(--navy);
+  letter-spacing:-.35px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.actbar a svg,.actbar button svg{flex:0 0 auto;width:14px;height:14px}
+.actbar a.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.actbar a:active,.actbar button:active{opacity:.82}
+.actbar .dl{background:var(--bg)}
+
+/* ---------- 푸터 ---------- */
+.ft{max-width:1040px;margin:0 auto;padding:18px 14px 26px;border-top:1px solid var(--line);text-align:center}
+.ft b{display:block;font-size:11.5px;font-weight:900;color:var(--navy);letter-spacing:-.2px}
+.ft span{display:block;margin-top:4px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.6}
+.ft .cr{margin-top:10px;font-size:10.5px;font-weight:700;color:#98a2b3;letter-spacing:0}
+
+/* ---------- 라이트박스 (크게 보기 · 핀치줌) ---------- */
+.lb{position:fixed;inset:0;z-index:200;background:#0b1220;display:flex;flex-direction:column}
+.lb-top{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:#0b1220;color:#fff}
+.lb-num{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;background:var(--blue);color:#fff;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.lb-ttl{min-width:0;font-size:11.5px;font-weight:800;color:#dbe4f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
+.lb-x{margin-left:auto;flex:0 0 auto;width:40px;height:40px;border:1px solid #33415c;border-radius:0;background:#16213a;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.lb-x svg{width:18px;height:18px}
+.lb-stage{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center;padding:6px 8px}
+.lb-stage.zoom{align-items:flex-start;justify-content:flex-start}
+.lb-stage img{display:block;width:100%;max-width:1200px;height:auto;background:#fff}
+.lb-stage.zoom img{width:1734px;max-width:none}
+.lb-bot{flex:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#0b1220}
+.lb-bot button{height:44px;border:1px solid #33415c;border-radius:0;background:#16213a;color:#fff;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;letter-spacing:-.3px}
+.lb-bot button:disabled{opacity:.35}
+.lb-bot .zoombtn{background:var(--blue);border-color:var(--blue)}
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed;left:50%;bottom:calc(var(--ab-h) + env(safe-area-inset-bottom,0px) + 22px);z-index:300;transform:translate(-50%,8px);
+  max-width:calc(100vw - 28px);padding:11px 14px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:-.2px;
+  line-height:1.45;text-align:center;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#b42318}
+.toast b{display:block;font-size:11px;font-weight:700;color:#cfe0ff;margin-top:3px;word-break:break-all}
+
+@media (max-width:389px){
+  .hd-title{font-size:12px;padding-left:8px}
+  .hd-brand img{height:18px}
+  .actbar a,.actbar button{font-size:10.8px;letter-spacing:-.45px;gap:4px}
+  .actbar a svg,.actbar button svg{width:13px;height:13px}
+  .intro h1{font-size:20px}
+  .intro{padding:12px 14px 4px}
+  .intro-tip{margin-top:9px;padding:8px 9px;font-size:11px}
+  .slide-ttl{font-size:11.5px}
+  .slide-zoom{display:none}
+  .single-ctrl button{font-size:12px}
+}
+@media (min-width:760px){
+  .hd-in{padding:9px 18px}
+  .wrap{padding:0 18px}
+  .intro{padding:24px 18px 8px}
+  .intro h1{font-size:28px}
+  .actbar-in{gap:8px}
+  .actbar a,.actbar button{height:46px;font-size:12.5px}
+  .single-item{padding:16px 18px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== 헤더 ===================== -->
+<header class="hd">
+  <div class="hd-in">
+    <a class="hd-brand" href="../" title="강려크 다이어리 앱 열기"><img src="../kangryeok_wordmark.png" alt="Kangryeok-diary" width="148" height="20"></a>
+    <span class="hd-title">사용 매뉴얼</span>
+    <span class="hd-count" id="hdCount" aria-live="polite">1 / 8</span>
+    <div class="hd-mode" role="tablist" aria-label="보기 방식">
+      <button type="button" role="tab" id="modeScrollBtn" class="on" aria-selected="true" data-mode="scroll">전체 스크롤</button>
+      <button type="button" role="tab" id="modeSingleBtn" aria-selected="false" data-mode="single">한 장씩 보기</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== 인트로 ===================== -->
+  <section class="intro wrap" aria-label="매뉴얼 안내">
+    <div class="intro-k"><i></i>KANG-RYEOK DIARY · USER MANUAL</div>
+    <h1>강려크 다이어리<br>사용 매뉴얼</h1>
+    <div class="intro-bar"></div>
+    <p>앱 설치 없이 브라우저에서 바로 보는 8장 사용 안내예요. 처음 링크를 받은 분께 보내면, 카카오톡에서 열어도 그 자리에서 전부 볼 수 있어요.</p>
+    <div class="intro-chips">
+      <span class="d">8장</span><span>홈</span><span>포토로그</span><span>숏폼</span><span>게시물</span><span>검색</span><span>내 다이어리</span>
+    </div>
+    <div class="intro-tip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+      <span>그림을 누르면 크게 보기(핀치줌) · 위 버튼으로 「전체 스크롤」과 「한 장씩 보기」를 바꿀 수 있어요.</span>
+    </div>
+  </section>
+
+  <!-- ===================== 전체 스크롤 모드 ===================== -->
+  <section id="modeScroll" aria-label="8장 전체 스크롤">
+    <div class="wrap">
+      <div class="sec-hd"><i></i><b>전체 8장</b><em>SCROLL ALL</em></div>
+      <div id="scrollList"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 한 장씩 보기 모드 ===================== -->
+  <section id="modeSingle" aria-label="한 장씩 보기" hidden>
+    <div class="sec-hd wrap" style="padding:0 14px;margin:14px auto 8px;max-width:1040px"><i></i><b>한 장씩 보기</b><em>SWIPE 1 / 8</em></div>
+    <div class="single-stage" id="singleStage" tabindex="-1"></div>
+    <div class="single-ctrl">
+      <button type="button" id="sPrev" aria-label="이전 장">‹ 이전</button>
+      <span class="pos" id="sPos" aria-live="polite">1 / 8</span>
+      <button type="button" id="sNext" class="go" aria-label="다음 장">다음 ›</button>
+    </div>
+    <div class="single-dots" id="singleDots" aria-label="장 선택"></div>
+  </section>
+</main>
+
+<!-- ===================== 푸터 ===================== -->
+<footer class="ft">
+  <b>강려크 다이어리 · 사용 매뉴얼</b>
+  <span>앱 설치가 필요 없어요 · 브라우저에서 바로 보는 8장 사용 안내 · PDF·PPTX로 내려받을 수도 있어요</span>
+  <div class="cr">copyright. 2026. Terry all rights reserved.</div>
+</footer>
+
+<!-- ===================== 하단 고정 액션 바 ===================== -->
+<nav class="actbar" aria-label="매뉴얼 동작">
+  <div class="actbar-in">
+    <a class="pri" href="https://kangryeok-terry.github.io/kangryeok-diary/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5H5V6h5"/></svg>
+      <span>앱 열기</span>
+    </a>
+    <a class="dl" href="./kangryeok_diary_manual.pdf" download="강려크_다이어리_매뉴얼.pdf" type="application/pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19.5h14"/></svg>
+      <span>PDF</span>
+    </a>
+    <a class="dl" href="./kangryeok_diary_manual.pptx" download="강려크_다이어리_매뉴얼.pptx" type="application/vnd.openxmlformats-officedocument.presentationml.presentation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19.5h14"/></svg>
+      <span>PPTX</span>
+    </a>
+    <button type="button" id="copyBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M11 6.5 13 4.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 17.5l-2 2a3.5 3.5 0 0 1-5-5l2-2"/></svg>
+      <span>링크 복사</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== 라이트박스 ===================== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="매뉴얼 크게 보기" hidden>
+  <div class="lb-top">
+    <span class="lb-num" id="lbNum">01 / 08</span>
+    <span class="lb-ttl" id="lbTtl"></span>
+    <button type="button" class="lb-x" id="lbX" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" src="" alt=""></div>
+  <div class="lb-bot">
+    <button type="button" id="lbPrev" aria-label="이전 장">‹ 이전</button>
+    <button type="button" id="lbZoom" class="zoombtn" aria-label="원본 크기로 크게 보기">원본 크기</button>
+    <button type="button" id="lbNext" aria-label="다음 장">다음 ›</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   강려크 다이어리 · 웹 매뉴얼 (정적 페이지 · 로그인 없음)
+   ============================================================ */
+(function () {
+  'use strict';
+  var PAGE_URL = 'https://kangryeok-terry.github.io/kangryeok-diary/manual/';
+  var N = 8;
+  var SLIDES = [
+    { n: '01', file: '01.webp', ttl: '표지 — 강려크 다이어리 사용 매뉴얼' },
+    { n: '02', file: '02.webp', ttl: 'STEP 01 · 링크 열기 & 체험 둘러보기' },
+    { n: '03', file: '03.webp', ttl: 'STEP 02 · 카카오로 회원가입 · 시작하기' },
+    { n: '04', file: '04.webp', ttl: 'STEP 03 · 하단 홈 화면 (모두의 피드)' },
+    { n: '05', file: '05.webp', ttl: 'STEP 04 · 내 다이어리 (나만의 프로필)' },
+    { n: '06', file: '06.webp', ttl: 'STEP 05 · 나만의 기록 입력 (러닝 · 헬스 · 런플랜)' },
+    { n: '07', file: '07.webp', ttl: 'STEP 06 · 포토로그 · 숏폼 · 일반 게시물 올리기' },
+    { n: '08', file: '08.webp', ttl: 'STEP 07 · 불편할 땐 오류·버그 신고' }
+  ];
+  function q(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function srcOf(i) { return './slides/' + SLIDES[i].file; }
+
+  var state = { mode: 'scroll', cur: 0 };
+
+  /* ---------- 전체 스크롤 목록 ---------- */
+  var ZOOM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/></svg>';
+  var list = q('scrollList'), h = '';
+  for (var i = 0; i < N; i++) {
+    var s = SLIDES[i];
+    h += '<article class="slide" id="sl' + i + '" data-i="' + i + '">' +
+      '<div class="slide-cap"><span class="slide-num">' + s.n + ' / 08</span><b class="slide-ttl">' + s.ttl + '</b>' +
+      '<span class="slide-zoom">' + ZOOM_SVG + '크게 보기</span></div>' +
+      '<button type="button" class="slide-btn" data-open="' + i + '" aria-label="' + s.ttl + ' 크게 보기">' +
+      '<img src="' + srcOf(i) + '" width="1734" height="975" alt="강려크 다이어리 사용 매뉴얼 ' + s.n + ' — ' + s.ttl + '"' + (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">' +
+      '</button></article>';
+  }
+  list.innerHTML = h;
+
+  /* ---------- 한 장씩 보기 목록 ---------- */
+  var stage = q('singleStage'), dots = q('singleDots'), sh = '', dh = '';
+  for (var j = 0; j < N; j++) {
+    var t = SLIDES[j];
+    sh += '<div class="single-item" data-i="' + j + '">' +
+      '<img src="' + srcOf(j) + '" width="1734" height="975" alt="강려크 다이어리 사용 매뉴얼 ' + t.n + ' — ' + t.ttl + '" loading="lazy" decoding="async" data-open="' + j + '">' +
+      '<div class="single-cap"><span class="slide-num">' + t.n + ' / 08</span><b>' + t.ttl + '</b></div></div>';
+    dh += '<button type="button" data-dot="' + j + '" aria-label="' + (j + 1) + '번째 장"></button>';
+  }
+  stage.innerHTML = sh;
+  dots.innerHTML = dh;
+
+  /* ---------- 표시 갱신 ---------- */
+  function setHeaderCount() {
+    q('hdCount').textContent = (state.cur + 1) + ' / ' + N;
+    var sb = q('sPos'); if (sb) sb.textContent = (state.cur + 1) + ' / ' + N;
+    var pb = q('sPrev'), nb = q('sNext');
+    if (pb) pb.disabled = state.cur <= 0;
+    if (nb) nb.disabled = state.cur >= N - 1;
+    var ds = dots.querySelectorAll('button');
+    for (var k = 0; k < ds.length; k++) ds[k].className = (k === state.cur ? 'on' : '');
+    var sl = list.querySelectorAll('.slide');
+    for (var m = 0; m < sl.length; m++) sl[m].classList.toggle('on', m === state.cur);
+  }
+  function setCur(i, from) {
+    i = Math.max(0, Math.min(N - 1, i));
+    if (state.cur === i) { setHeaderCount(); return; }
+    state.cur = i;
+    setHeaderCount();
+    if (state.mode === 'single' && from !== 'single') {
+      try { stage.scrollTo({ left: i * stage.clientWidth, behavior: 'auto' }); } catch (e) { stage.scrollLeft = i * stage.clientWidth; }
+    }
+    if (state.mode === 'scroll' && from !== 'scroll') {
+      try { var el = q('sl' + i); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e2) { }
+    }
+  }
+
+  /* ---------- 모드 전환 ---------- */
+  function setMode(mode) {
+    state.mode = (mode === 'single') ? 'single' : 'scroll';
+    var single = state.mode === 'single';
+    q('modeScroll').hidden = single;
+    q('modeSingle').hidden = !single;
+    document.body.classList.toggle('single-on', single);
+    q('modeScrollBtn').className = single ? '' : 'on';
+    q('modeScrollBtn').setAttribute('aria-selected', single ? 'false' : 'true');
+    q('modeSingleBtn').className = single ? 'on' : '';
+    q('modeSingleBtn').setAttribute('aria-selected', single ? 'true' : 'false');
+    if (single) {
+      var w = stage.clientWidth || window.innerWidth;
+      stage.scrollLeft = state.cur * w;
+      window.scrollTo(0, 0);
+    } else {
+      var el = q('sl' + state.cur);
+      if (el && el.scrollIntoView) {
+        var hd = document.querySelector('.hd');
+        var off = (hd ? hd.offsetHeight : 56) + 8;
+        var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - off;
+        window.scrollTo(0, Math.max(0, top));
+      }
+    }
+    setHeaderCount();
+  }
+  q('modeScrollBtn').addEventListener('click', function () { setMode('scroll'); });
+  q('modeSingleBtn').addEventListener('click', function () { setMode('single'); });
+
+  /* ---------- 스크롤 모드: 현재 장 감지 ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (ents) {
+      if (state.mode !== 'scroll') return;
+      var best = null;
+      for (var a = 0; a < ents.length; a++) {
+        if (ents[a].isIntersecting) {
+          if (!best || Math.abs(ents[a].intersectionRatio - 0.5) < Math.abs(best.intersectionRatio - 0.5)) best = ents[a];
+        }
+      }
+      if (best) {
+        var idx = Number(best.target.getAttribute('data-i'));
+        if (isFinite(idx) && idx !== state.cur) { state.cur = idx; setHeaderCount(); }
+      }
+    }, { rootMargin: '-42% 0px -42% 0px', threshold: [0, 0.25, 0.5, 1] });
+    var sls = list.querySelectorAll('.slide');
+    for (var s2 = 0; s2 < sls.length; s2++) io.observe(sls[s2]);
+  }
+
+  /* ---------- 한 장씩 보기: 스와이프 위치 → 현재 장 ---------- */
+  var rafT = 0;
+  stage.addEventListener('scroll', function () {
+    if (state.mode !== 'single') return;
+    if (rafT) return;
+    rafT = requestAnimationFrame(function () {
+      rafT = 0;
+      var w = stage.clientWidth || 1;
+      var idx = Math.round(stage.scrollLeft / w);
+      idx = Math.max(0, Math.min(N - 1, idx));
+      if (idx !== state.cur) { state.cur = idx; setHeaderCount(); }
+    });
+  }, { passive: true });
+
+  q('sPrev').addEventListener('click', function () { goSingle(state.cur - 1); });
+  q('sNext').addEventListener('click', function () { goSingle(state.cur + 1); });
+  dots.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-dot]');
+    if (b) goSingle(Number(b.getAttribute('data-dot')));
+  });
+  function goSingle(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    state.cur = i;
+    setHeaderCount();
+    try { stage.scrollTo({ left: i * stage.clientWidth, behavior: 'smooth' }); } catch (e) { stage.scrollLeft = i * stage.clientWidth; }
+  }
+  window.addEventListener('resize', function () {
+    if (state.mode === 'single') { var keep = state.cur; stage.scrollLeft = keep * stage.clientWidth; }
+  });
+
+  /* ---------- 라이트박스 ---------- */
+  var lb = q('lb'), lbImg = q('lbImg'), lbStage = q('lbStage'), lbZoom = q('lbZoom'), lbNum = q('lbNum'), lbTtl = q('lbTtl');
+  var lbI = 0, lbZoomed = false;
+  function lbShow(i) {
+    lbI = Math.max(0, Math.min(N - 1, i));
+    var s3 = SLIDES[lbI];
+    lbNum.textContent = s3.n + ' / 08';
+    lbTtl.textContent = s3.ttl;
+    lbImg.src = srcOf(lbI);
+    lbImg.alt = '강려크 다이어리 사용 매뉴얼 ' + s3.n + ' — ' + s3.ttl;
+    q('lbPrev').disabled = lbI <= 0;
+    q('lbNext').disabled = lbI >= N - 1;
+    if (lbZoomed) { lbStage.classList.remove('zoom'); lbZoomed = false; lbZoom.textContent = '원본 크기'; }
+    lbStage.scrollTop = 0; lbStage.scrollLeft = 0;
+  }
+  function openLb(i) {
+    lbShow(i);
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    try { q('lbX').focus({ preventScroll: true }); } catch (e) { }
+  }
+  function closeLb() {
+    lb.hidden = true;
+    document.body.classList.remove('lb-open');
+    if (state.mode === 'single' && lbI !== state.cur) { state.cur = lbI; goSingle(lbI); }
+    else { state.cur = lbI; setHeaderCount(); }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var op = t.closest('[data-open]');
+    if (op) {
+      e.preventDefault();
+      openLb(Number(op.getAttribute('data-open')) || 0);
+    }
+  });
+  q('lbX').addEventListener('click', closeLb);
+  q('lbPrev').addEventListener('click', function () { if (lbI > 0) lbShow(lbI - 1); });
+  q('lbNext').addEventListener('click', function () { if (lbI < N - 1) lbShow(lbI + 1); });
+  lbZoom.addEventListener('click', function () {
+    lbZoomed = !lbZoomed;
+    lbStage.classList.toggle('zoom', lbZoomed);
+    lbZoom.textContent = lbZoomed ? '화면에 맞추기' : '원본 크기';
+  });
+  lbStage.addEventListener('click', function (e) { if (e.target === lbStage) closeLb(); });
+  /* 좌우 스와이프 (라이트박스) */
+  var tx0 = 0, ty0 = 0, tOn = false;
+  lbStage.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tOn = false; return; }
+    tOn = true; tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY;
+  }, { passive: true });
+  lbStage.addEventListener('touchend', function (e) {
+    if (!tOn || lbZoomed) { tOn = false; return; }
+    tOn = false;
+    var t1 = e.changedTouches && e.changedTouches[0]; if (!t1) return;
+    var dx = t1.clientX - tx0, dy = t1.clientY - ty0;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0 && lbI < N - 1) lbShow(lbI + 1);
+      else if (dx > 0 && lbI > 0) lbShow(lbI - 1);
+    }
+  }, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) {
+      if (state.mode === 'single') {
+        if (e.key === 'ArrowLeft') goSingle(state.cur - 1);
+        if (e.key === 'ArrowRight') goSingle(state.cur + 1);
+      }
+      return;
+    }
+    if (e.key === 'Escape') { closeLb(); }
+    else if (e.key === 'ArrowLeft' && lbI > 0) lbShow(lbI - 1);
+    else if (e.key === 'ArrowRight' && lbI < N - 1) lbShow(lbI + 1);
+  });
+
+  /* ---------- 링크 복사 (토스트) ---------- */
+  var toastT = 0;
+  function toast(msg, err, sub) {
+    var el = q('toast');
+    el.innerHTML = String(msg || '').replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }) +
+      (sub ? '<b>' + String(sub).replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }) + '</b>' : '');
+    el.className = 'toast show' + (err ? ' err' : '');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.className = 'toast' + (err ? ' err' : ''); }, err ? 4200 : 2400);
+  }
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { return true; }, function () { return legacyCopy(txt); });
+    }
+    return Promise.resolve(legacyCopy(txt));
+  }
+  function legacyCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  q('copyBtn').addEventListener('click', function () {
+    copyText(PAGE_URL).then(function (ok) {
+      if (ok) toast('매뉴얼 링크를 복사했어요.', false);
+      else toast('복사가 막혀 있어요.', true, PAGE_URL);
+    });
+  });
+
+  /* ---------- 시작 ---------- */
+  setHeaderCount();
+})();
+</script>
+</body>
+</html>
